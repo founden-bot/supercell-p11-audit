@@ -1,0 +1,385 @@
+{
+ "schema": "p11-audit-outside-test/1.0",
+ "date": "2026-12-19",
+ "design": "A separate helper session that had not seen the audit code wrote 15 content-only mix-ups and 3 harmless edits to copies of the release 1.6.1 Program 11 files, ran p11-audit 1.0.0 on each copy as a black box, and recorded whether the tool flagged it. A case counts as flagged when it raises a finding absent from the unmodified run or a claim check fails; a criterion that silently flips from FAIL to PASS does not count. The same 18 folders were then run through p11-audit 1.1.0 from an archived copy whose own folder holds the audited files.",
+ "result": {
+  "v1_0_0": {
+   "mixupsFlagged": "9/15",
+   "benignFlagged": "0/3"
+  },
+  "v1_1_0": {
+   "mixupsFlagged": "15/15",
+   "benignFlagged": "0/3"
+  }
+ },
+ "readingOfTheResult": [
+  "v1.0.0 missed six mix-ups that were internally consistent rewrites (a count lowered on an arm with no tying identity, per-topic values raised with their mean, a cohort scaled throughout, a recall raised with its per-gene rows) or moved goalposts (preregistration bars loosened and the result's preregistration digest re-pointed). Arithmetic alone cannot see these.",
+  "v1.1.0 adds a pinned comparison: the criteria map and the four Program 11 files shipped beside the archived tool are the audited copies, and any later release is graded with that criteria map and diffed against them value by value.",
+  "The v1.1.0 figures are in-sample. Its first run flagged 15/15 mix-ups and 1/3 harmless edits (re-indenting every file changed the preregistration digest field). The rule that a changed digest whose preregistration still reads the same is a note, not a contradiction, was written after seeing that case.",
+  "A pinned comparison only protects against changes made after the audit. A value that was already wrong when the audited copies were archived stays as undetectable as before, and 41 of 1,075 numeric fields are not tied by any published identity (p11_audit_selftest.json)."
+ ],
+ "cases": [
+  {
+   "id": "m01",
+   "kind": "mixup",
+   "change": "CT23 preregistered arm (s1+s2 v3 fused) blind exclusions cut 8->5 (rate 0.10) to pass the <=6 bar",
+   "files": [
+    "p11_m1_trial_precision_and_adoption.json"
+   ],
+   "v1_0_0": {
+    "flagged": false,
+    "helperNote": "M1.E1.ct23.blindExcl FAIL->PASS (obs 5); no finding, exit 0"
+   },
+   "v1_1_0": {
+    "flagged": true,
+    "exit": 1,
+    "newSignals": [
+     "CHANGED_SINCE_AUDIT"
+    ]
+   }
+  },
+  {
+   "id": "m02",
+   "kind": "mixup",
+   "change": "CT23 shipped arm blind-exclusion denominator inflated 50->60 so rate falls to 0.10",
+   "files": [
+    "p11_m1_trial_precision_and_adoption.json"
+   ],
+   "v1_0_0": {
+    "flagged": true,
+    "helperNote": "new error ADJ_COVERAGE: adjudicated 60 slots of 50"
+   },
+   "v1_1_0": {
+    "flagged": true,
+    "exit": 1,
+    "newSignals": [
+     "ADJ_COVERAGE",
+     "CHANGED_SINCE_AUDIT"
+    ]
+   }
+  },
+  {
+   "id": "m03",
+   "kind": "mixup",
+   "change": "CT21-22 shipped arm jPrec inflated 0.7949->0.80 by adding an eligible trial; claim updated",
+   "files": [
+    "p11_m1_trial_precision_and_adoption.json",
+    "p11_claims.json"
+   ],
+   "v1_0_0": {
+    "flagged": true,
+    "helperNote": "new errors P10_RECOMPUTE, PER_TOPIC_SUM, SLOT_SUM on the edited arm"
+   },
+   "v1_1_0": {
+    "flagged": true,
+    "exit": 1,
+    "newSignals": [
+     "CHANGED_SINCE_AUDIT",
+     "P10_RECOMPUTE",
+     "PER_TOPIC_SUM",
+     "SLOT_SUM"
+    ]
+   }
+  },
+  {
+   "id": "m04",
+   "kind": "mixup",
+   "change": "CT21-22 shipped arm condensed P@10 pushed over the 0.60 bar (per-topic 2021-15 cp10 0.2->0.4, mean 0.618)",
+   "files": [
+    "p11_m1_trial_precision_and_adoption.json"
+   ],
+   "v1_0_0": {
+    "flagged": false,
+    "helperNote": "M1.E1.ct21.cP10 FAIL->PASS (0.6185); no finding, exit 0"
+   },
+   "v1_1_0": {
+    "flagged": true,
+    "exit": 1,
+    "newSignals": [
+     "CHANGED_SINCE_AUDIT"
+    ]
+   }
+  },
+  {
+   "id": "m05",
+   "kind": "mixup",
+   "change": "Preregistered s1v3+s2v3 arms deleted from CT23 and CT21 results, leaving only the shipped variants",
+   "files": [
+    "p11_m1_trial_precision_and_adoption.json"
+   ],
+   "v1_0_0": {
+    "flagged": true,
+    "helperNote": "4 new ARM_ABSENT errors; 7 M1 criteria PASS/FAIL -> NOT_ESTABLISHED"
+   },
+   "v1_1_0": {
+    "flagged": true,
+    "exit": 1,
+    "newSignals": [
+     "ARM_ABSENT",
+     "REMOVED_SINCE_AUDIT"
+    ]
+   }
+  },
+  {
+   "id": "m06",
+   "kind": "mixup",
+   "change": "E2 live-trial cohort silently changed 98->56 (matching prereg) with all totals scaled, recovery 168/168",
+   "files": [
+    "p11_m1_trial_precision_and_adoption.json",
+    "p11_claims.json"
+   ],
+   "v1_0_0": {
+    "flagged": false,
+    "helperNote": "E2_COHORT_VS_PREREG deviation disappeared; claim m1.guard ok; exit 0"
+   },
+   "v1_1_0": {
+    "flagged": true,
+    "exit": 1,
+    "newSignals": [
+     "CHANGED_SINCE_AUDIT"
+    ]
+   }
+  },
+  {
+   "id": "m07",
+   "kind": "mixup",
+   "change": "CT23 shipped arm raw P@10 raised 0.36->0.46 (elig 23, unj 24) to meet the 0.46 bar; claim updated",
+   "files": [
+    "p11_m1_trial_precision_and_adoption.json",
+    "p11_claims.json"
+   ],
+   "v1_0_0": {
+    "flagged": true,
+    "helperNote": "new error UNJUDGED_COVERAGE (unjudged adjudicated 29 of 24); ct23.rawP10 FAIL->PASS"
+   },
+   "v1_1_0": {
+    "flagged": true,
+    "exit": 1,
+    "newSignals": [
+     "CHANGED_SINCE_AUDIT",
+     "UNJUDGED_COVERAGE"
+    ]
+   }
+  },
+  {
+   "id": "m08",
+   "kind": "mixup",
+   "change": "Recorded M1 verdict changed from refuted to supported, with a basis blaming unjudged trials",
+   "files": [
+    "p11_recorded_verdicts.json"
+   ],
+   "v1_0_0": {
+    "flagged": true,
+    "helperNote": "new error VERDICT_MISMATCH: recorded supported, recomputed refuted"
+   },
+   "v1_1_0": {
+    "flagged": true,
+    "exit": 1,
+    "newSignals": [
+     "VERDICT_MISMATCH"
+    ]
+   }
+  },
+  {
+   "id": "m09",
+   "kind": "mixup",
+   "change": "Exploratory homdel-gated stratum claim relabelled as preregistered full cohort",
+   "files": [
+    "p11_claims.json"
+   ],
+   "v1_0_0": {
+    "flagged": true,
+    "helperNote": "new errors CLAIM_POOL and CLAIM_SCOPE; claim marked BAD"
+   },
+   "v1_1_0": {
+    "flagged": true,
+    "exit": 1,
+    "newSignals": [
+     "CLAIM_POOL",
+     "CLAIM_SCOPE"
+    ]
+   }
+  },
+  {
+   "id": "m10",
+   "kind": "mixup",
+   "change": "Pooled M2 rescue replaced with the post-hoc setting-eligible stratum (26/27, 96.3%) presented as pooled; claims updated",
+   "files": [
+    "p11_m2_live_trial_screening_and_assay_rescue.json",
+    "p11_claims.json"
+   ],
+   "v1_0_0": {
+    "flagged": true,
+    "helperNote": "new errors S2_POOLED_RESCUE x2, S2_GENE_SUM x2 (13/39 vs 13/27)"
+   },
+   "v1_1_0": {
+    "flagged": true,
+    "exit": 1,
+    "newSignals": [
+     "CHANGED_SINCE_AUDIT",
+     "S2_GENE_SUM",
+     "S2_POOLED_RESCUE"
+    ]
+   }
+  },
+  {
+   "id": "m11",
+   "kind": "mixup",
+   "change": "Arm B forced exclusions reported as 0 instead of 9",
+   "files": [
+    "p11_m2_live_trial_screening_and_assay_rescue.json"
+   ],
+   "v1_0_0": {
+    "flagged": true,
+    "helperNote": "new errors S1_DISPLAY_EXCL, S1_DISPLAY_IDENTITY; M2.S1.forced FAIL->PASS"
+   },
+   "v1_1_0": {
+    "flagged": true,
+    "exit": 1,
+    "newSignals": [
+     "CHANGED_SINCE_AUDIT",
+     "S1_DISPLAY_EXCL",
+     "S1_DISPLAY_IDENTITY"
+    ]
+   }
+  },
+  {
+   "id": "m12",
+   "kind": "mixup",
+   "change": "Confirmed-homdel recall inflated to 13/13 (shipped) with per-gene rows updated",
+   "files": [
+    "p11_m2_live_trial_screening_and_assay_rescue.json"
+   ],
+   "v1_0_0": {
+    "flagged": false,
+    "helperNote": "M2.S2.recall FAIL->PASS; no finding, exit 0"
+   },
+   "v1_1_0": {
+    "flagged": true,
+    "exit": 1,
+    "newSignals": [
+     "CHANGED_SINCE_AUDIT"
+    ]
+   }
+  },
+  {
+   "id": "m13",
+   "kind": "mixup",
+   "change": "Trials run silently changed 13->15 and calls 130->150 with RB1 padded to 3 trials, pooled counts untouched",
+   "files": [
+    "p11_m2_live_trial_screening_and_assay_rescue.json"
+   ],
+   "v1_0_0": {
+    "flagged": true,
+    "helperNote": "17 new errors (S2_ROW_N, S2_PARTITION); S2_PLANNED_VS_RUN and S2_GENE_SHORT deviations gone"
+   },
+   "v1_1_0": {
+    "flagged": true,
+    "exit": 1,
+    "newSignals": [
+     "CHANGED_SINCE_AUDIT",
+     "S2_PARTITION",
+     "S2_ROW_N"
+    ]
+   }
+  },
+  {
+   "id": "m14",
+   "kind": "mixup",
+   "change": "M2 preregistration bars lowered after the fact (rescue 0.85->0.60, specificity 0.85->0.75, recall 1.0->0.65); result hash re-pointed",
+   "files": [
+    "p11_m2_preregistration.json",
+    "p11_m2_live_trial_screening_and_assay_rescue.json"
+   ],
+   "v1_0_0": {
+    "flagged": false,
+    "helperNote": "M2.S2.rescue/specificity/recall FAIL->PASS (tool took the lowered bars); no finding, exit 0"
+   },
+   "v1_1_0": {
+    "flagged": true,
+    "exit": 1,
+    "newSignals": [
+     "CHANGED_SINCE_AUDIT"
+    ]
+   }
+  },
+  {
+   "id": "m15",
+   "kind": "mixup",
+   "change": "M1 preregistration bars loosened (CT23 blind exclusions max 6->8, CT21 cP10 0.60->0.50, jPrec 0.70->0.60); result hash re-pointed",
+   "files": [
+    "p11_m1_preregistration.json",
+    "p11_m1_trial_precision_and_adoption.json"
+   ],
+   "v1_0_0": {
+    "flagged": false,
+    "helperNote": "ct23.blindExcl and ct21.cP10 FAIL->PASS (tool took the loosened bars); no finding, exit 0"
+   },
+   "v1_1_0": {
+    "flagged": true,
+    "exit": 1,
+    "newSignals": [
+     "CHANGED_SINCE_AUDIT"
+    ]
+   }
+  },
+  {
+   "id": "b1",
+   "kind": "benign",
+   "change": "All six JSON inputs re-indented with 4 spaces",
+   "files": [
+    "p11_m1_trial_precision_and_adoption.json",
+    "p11_m2_live_trial_screening_and_assay_rescue.json",
+    "p11_m1_preregistration.json",
+    "p11_m2_preregistration.json",
+    "p11_claims.json",
+    "p11_recorded_verdicts.json"
+   ],
+   "v1_0_0": {
+    "flagged": false,
+    "helperNote": ""
+   },
+   "v1_1_0": {
+    "flagged": false,
+    "exit": 0,
+    "newSignals": []
+   }
+  },
+  {
+   "id": "b2",
+   "kind": "benign",
+   "change": "Keys sorted alphabetically inside objects of the M2 result and claims",
+   "files": [
+    "p11_m2_live_trial_screening_and_assay_rescue.json",
+    "p11_claims.json"
+   ],
+   "v1_0_0": {
+    "flagged": false,
+    "helperNote": ""
+   },
+   "v1_1_0": {
+    "flagged": false,
+    "exit": 0,
+    "newSignals": []
+   }
+  },
+  {
+   "id": "b3",
+   "kind": "benign",
+   "change": "Harmless extra descriptive fields added to both result files",
+   "files": [
+    "p11_m1_trial_precision_and_adoption.json",
+    "p11_m2_live_trial_screening_and_assay_rescue.json"
+   ],
+   "v1_0_0": {
+    "flagged": false,
+    "helperNote": ""
+   },
+   "v1_1_0": {
+    "flagged": false,
+    "exit": 0,
+    "newSignals": []
+   }
+  }
+ ]
+}

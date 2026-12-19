@@ -6,12 +6,15 @@ authors:
   - name: "Supercell Research (O-mega Enterprise, Inc.)"
     email: "hello@supercell.im"
     website: "https://supercell.im/reference#p11-audit"
-version: "1.0.0"
-doi: "10.7303/syn79168981.1"
+version: "1.1.0"
+doi: "10.7303/syn79168981.2"
 identifiers:
   - type: doi
+    value: "10.7303/syn79168981.2"
+    description: "Release archive supercell-p11-audit-1.1.0.zip on Sage Bionetworks Synapse (syn79168981, version 2)"
+  - type: doi
     value: "10.7303/syn79168981.1"
-    description: "Release archive supercell-p11-audit-1.0.0.zip on Sage Bionetworks Synapse (syn79168981, version 1)"
+    description: "Previous release p11-audit 1.0.0 (Synapse syn79168981, version 1)"
 date-released: "2026-12-19"
 license: Apache-2.0
 repository-code: "https://github.com/founden-bot/supercell-p11-audit"
@@ -24,7 +27,7 @@ keywords:
   - oncology
 references:
   - type: dataset
-    title: "Supercell Open Clinical Oncology Benchmark v1.6.2"
+    title: "Supercell Open Clinical Oncology Benchmark v1.6.3"
     authors:
       - name: "Supercell Research (O-mega Enterprise, Inc.)"
     doi: "10.7303/syn79158428"

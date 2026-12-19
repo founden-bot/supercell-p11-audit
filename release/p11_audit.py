@@ -23,6 +23,10 @@ What it does:
   6. --trace VALUE: every block where a number such as 9/171 or 0.6444 occurs, with what that block measures.
   7. --self-test: a seeded suite of content-only mix-ups (integrity checks off, as if a changed file had been
      republished with fresh digests) plus random single-number perturbations, reporting what is caught.
+  8. Pinned comparison: the criteria map and the four Program 11 files that sit next to this script are the audited
+     copies. Run an archived copy of this tool with --dir pointing at any later release and it grades with its own
+     criteria map and lists every value of the four files that changed since the audit (a re-release that moves a
+     bar or rewrites a count consistently is caught here, not by arithmetic).
 
 Python 3.9+, standard library only, no network. Apache-2.0. https://supercell.im/benchmark
 """
@@ -37,7 +41,7 @@ import re
 import sys
 from fractions import Fraction
 
-TOOL_VERSION = "1.0.0"
+TOOL_VERSION = "1.1.0"
 P11_FILES = [
     "p11_m1_preregistration.json",
     "p11_m1_trial_precision_and_adoption.json",
@@ -120,20 +124,40 @@ def sha256(data):
 
 # ----------------------------------------------------------------------------- bundle
 
-def load_bundle(folder):
+def read_folder(folder):
     raw = {}
     for name in os.listdir(folder):
         p = os.path.join(folder, name)
         if os.path.isfile(p):
             with open(p, "rb") as fh:
                 raw[name] = fh.read()
-    missing = [f for f in P11_FILES + AUDIT_FILES + ["manifest.json"] if f not in raw]
-    if missing:
-        raise SystemExit("p11-audit: missing required files in %s: %s" % (folder, ", ".join(missing)))
+    return raw
+
+
+def load_bundle(folder, trusted=None):
+    """folder: the release under audit. trusted: this tool's own folder, whose criteria map is used for grading and
+    whose Program 11 files are the audited copies a later release is compared with."""
+    raw = read_folder(folder)
+    trusted = trusted or folder
+    traw = raw if os.path.realpath(trusted) == os.path.realpath(folder) else read_folder(trusted)
+    need = [f for f in P11_FILES + ["p11_claims.json", "p11_recorded_verdicts.json", "manifest.json"] if f not in raw]
+    if "p11_criteria.json" not in traw:
+        need.append("p11_criteria.json (next to the script)")
+    if need:
+        raise SystemExit("p11-audit: missing required files in %s: %s" % (folder, ", ".join(need)))
     docs = {}
-    for name in P11_FILES + AUDIT_FILES + ["manifest.json"]:
+    for name in P11_FILES + ["p11_claims.json", "p11_recorded_verdicts.json", "manifest.json"]:
         docs[name] = json.loads(raw[name].decode("utf-8"))
-    return {"folder": folder, "raw": raw, "docs": docs}
+    docs["p11_criteria.json"] = json.loads(traw["p11_criteria.json"].decode("utf-8"))
+    pinned = {}
+    if traw is not raw:
+        for name in P11_FILES:
+            if name in traw:
+                pinned[name] = json.loads(traw[name].decode("utf-8"))
+    raw_for_hash = dict(raw)
+    raw_for_hash.setdefault("p11_criteria.json", traw["p11_criteria.json"])
+    return {"folder": folder, "trusted": trusted, "raw": raw_for_hash, "docs": docs, "pinned": pinned,
+            "criteriaRaw": traw["p11_criteria.json"], "releaseCriteriaRaw": raw.get("p11_criteria.json")}
 
 
 class Report:
@@ -1020,12 +1044,50 @@ def check_claims(b, rep):
         rep.claims.append(entry)
 
 
+# ----------------------------------------------------------------------------- 8. pinned comparison
+
+def check_pinned(b, rep):
+    if b.get("releaseCriteriaRaw") is not None and b["releaseCriteriaRaw"] != b["criteriaRaw"]:
+        rep.add("CRITERIA_DIFFER", "note", "p11_criteria.json", "the release's criteria map differs from this tool's; grading uses this tool's (sha256 %s)" % sha256(b["criteriaRaw"])[:16])
+    if not b.get("pinned"):
+        return
+    # A result records the SHA-256 of its preregistration's bytes. Re-serializing the
+    # preregistration (indentation, key order) changes those bytes and that field without
+    # changing a word of it, so a changed digest whose preregistration still reads the same
+    # as at the audit is noted, not raised. Any change to what the preregistration says is
+    # raised on the preregistration's own leaves below.
+    prereg_of = {}
+    for m in b["docs"]["p11_criteria.json"]["milestones"].values():
+        prereg_of[m["result"]] = m["preregistration"]
+    for name, old in b["pinned"].items():
+        new = b["docs"][name]
+        a, c = dict(leaves(old)), dict(leaves(new))
+        changed = [p for p in a if p in c and a[p] != c[p]]
+        pre = prereg_of.get(name)
+        if "preregistrationSha256" in changed and pre in b["pinned"] and b["pinned"][pre] == b["docs"].get(pre):
+            changed.remove("preregistrationSha256")
+            rep.add("REHASHED_SAME_CONTENT", "note", "%s:preregistrationSha256" % name, "the digest changed because %s was re-serialized; its content is the same as at the audit" % pre)
+        removed = [p for p in a if p not in c]
+        added = [p for p in c if p not in a]
+        for p in changed[:25]:
+            rep.add("CHANGED_SINCE_AUDIT", "error", "%s:%s" % (name, p), "%s at the audit, %s now" % (json.dumps(a[p]), json.dumps(c[p])))
+        if len(changed) > 25:
+            rep.add("CHANGED_SINCE_AUDIT", "error", name, "%d more changed values" % (len(changed) - 25))
+        for p in removed[:25]:
+            rep.add("REMOVED_SINCE_AUDIT", "error", "%s:%s" % (name, p), "present at the audit (%s), absent now" % json.dumps(a[p]))
+        if len(removed) > 25:
+            rep.add("REMOVED_SINCE_AUDIT", "error", name, "%d more removed values" % (len(removed) - 25))
+        if added:
+            rep.add("ADDED_SINCE_AUDIT", "note", name, "%d values added since the audit (first: %s)" % (len(added), added[0]))
+
+
 # ----------------------------------------------------------------------------- run
 
 def audit(b, integrity=True):
     rep = Report()
     if integrity:
         check_integrity(b, rep)
+        check_pinned(b, rep)
     crit = b["docs"]["p11_criteria.json"]
     m1, m2 = crit["milestones"]["M1"], crit["milestones"]["M2"]
     r1, r2 = b["docs"][m1["result"]], b["docs"][m2["result"]]
@@ -1068,7 +1130,8 @@ def print_report(b, rep, out=sys.stdout):
     w = out.write
     man = b["docs"]["manifest.json"]
     w("p11-audit %s on %s (release %s)\n" % (TOOL_VERSION, os.path.abspath(b["folder"]), man.get("version")))
-    w("criteria map sha256 %s\n\n" % sha256(b["raw"]["p11_criteria.json"])[:16])
+    w("criteria map sha256 %s (from %s)\n" % (sha256(b["criteriaRaw"])[:16], os.path.abspath(b["trusted"])))
+    w("pinned comparison: %s\n\n" % ("against the audited files next to this script" if b.get("pinned") else "off (auditing the files next to this script)"))
     for sev, title in (("error", "Contradictions (the files disagree with themselves or their preregistration)"),
                        ("deviation", "Deviations from preregistration (documented, not arithmetic errors)")):
         rows = [f for f in rep.findings if f["severity"] == sev]
@@ -1364,14 +1427,14 @@ def check_integrity_links_only(b, rep):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Offline audit of Supercell Program 11 verdicts from the published aggregates.")
-    ap.add_argument("--dir", default=os.path.dirname(os.path.abspath(__file__)), help="folder holding the release files (default: this script's folder)")
+    ap.add_argument("--dir", default=os.path.dirname(os.path.abspath(__file__)), help="folder holding the release under audit (default: this script's folder). The criteria map and the audited Program 11 files always come from this script's folder.")
     ap.add_argument("--json", help="write the full report as JSON to this path")
     ap.add_argument("--trace", action="append", default=[], help="show every block where a number (0.6444) or count pair (9/171) occurs")
     ap.add_argument("--self-test", action="store_true", help="run the seeded mutation suite")
     ap.add_argument("--self-test-json", help="write the self-test summary as JSON to this path")
     ap.add_argument("--version", action="version", version="p11-audit " + TOOL_VERSION)
     a = ap.parse_args(argv)
-    b = load_bundle(a.dir)
+    b = load_bundle(a.dir, trusted=os.path.dirname(os.path.abspath(__file__)))
     if a.trace:
         for v in a.trace:
             hits = trace(b, v)
@@ -1390,7 +1453,7 @@ def main(argv=None):
     print_report(b, rep)
     if a.json:
         payload = {"tool": "p11-audit", "toolVersion": TOOL_VERSION, "release": b["docs"]["manifest.json"].get("version"),
-                   "criteriaSha256": sha256(b["raw"]["p11_criteria.json"]), "findings": rep.findings, "criteria": rep.criteria,
+                   "criteriaSha256": sha256(b["criteriaRaw"]), "pinnedComparison": bool(b.get("pinned")), "findings": rep.findings, "criteria": rep.criteria,
                    "verdicts": rep.verdicts, "claims": rep.claims}
         with open(a.json, "w") as fh:
             json.dump(to_jsonable(payload), fh, indent=2)

@@ -1,6 +1,6 @@
-# p11-audit 1.0.0
+# p11-audit 1.1.0
 
-Cite: Supercell Research (2026). p11-audit 1.0.0. DOI [10.7303/syn79168981.1](https://doi.org/10.7303/syn79168981.1). Audited data: DOI [10.7303/syn79158428](https://doi.org/10.7303/syn79158428).
+Cite: Supercell Research (2026). p11-audit 1.1.0. DOI [10.7303/syn79168981.2](https://doi.org/10.7303/syn79168981.2) (version 1.0.0: [10.7303/syn79168981.1](https://doi.org/10.7303/syn79168981.1)). Audited data: DOI [10.7303/syn79158428](https://doi.org/10.7303/syn79158428).
 
 An offline audit of the two Program 11 verdicts of the Supercell Open Clinical Oncology Benchmark. It uses only the published aggregate files. It needs Python 3.9 or later, uses the standard library only, and makes no network calls.
 
@@ -13,7 +13,15 @@ python3 release/p11_audit.py --trace 9/171   # every block where a number or cou
 python3 release/p11_audit.py --self-test     # planted mix-ups and single-number changes, with what is caught
 ```
 
-`release/` holds byte-identical copies of the Program 11 files of benchmark release 1.6.2 as served at https://supercell.im/open-benchmark/v1/ (checked against the bundled `manifest.json` and `SHA256SUMS`; the other 40 files of the release are not bundled). To audit the live copy, download the files named in `manifest.json` into a folder with `p11_audit.py` and run it there, or pass `--dir`.
+`release/` holds byte-identical copies of the Program 11 files of benchmark release 1.6.3 as served at https://supercell.im/open-benchmark/v1/ (checked against the bundled `manifest.json` and `SHA256SUMS`; the other 40 files of the release are not bundled). These are the audited copies the pinned comparison uses. To audit the live copy, download the files named in `manifest.json` into a folder and pass it with `--dir`.
+
+To check a later release against the files this version audited, keep this folder as it is and point the archived script at the new release:
+
+```
+python3 release/p11_audit.py --dir /path/to/new/release
+```
+
+The archived script then grades with its own criteria map and lists every value of the four Program 11 files that changed since the audit (`CHANGED_SINCE_AUDIT`, `REMOVED_SINCE_AUDIT`). A re-serialized preregistration whose content is unchanged is noted, not raised.
 
 ## What it reads
 
@@ -38,7 +46,14 @@ python3 release/p11_audit.py --self-test     # planted mix-ups and single-number
 - **Milestone 2:** refuted under every reading, matching the recorded verdict.
 - **Milestone 1:** refuted under every reading and both arm maps, while the recorded verdict was inconclusive. The record was corrected on 19 Dec 2026. `p11_audit_report_v1.6.1.json` keeps the report as it stood before the correction.
 - **Unmodified files:** 0 arithmetic contradictions and 12 documented departures from the preregistrations.
-- **Self-test:** 25/25 planted mix-ups caught. Changing any one of the 1,075 numeric fields on its own was caught 1,034 times. The fields not caught are listed in `p11_audit_selftest.json`. No published identity pins them down, so checking them needs the raw records.
+- **Self-test (in-sample):** 25/25 planted mix-ups caught. Changing any one of the 1,075 numeric fields on its own was caught 1,034 times. The fields not caught are listed in `p11_audit_selftest.json`. No published identity pins them down, so checking them needs the raw records. These mix-ups were written alongside the code, and the first honest run missed 2 of them, so 25/25 is not an independent figure.
+- **Outside test:** a separate session that had not seen the code wrote 15 mix-ups and 3 harmless edits and ran version 1.0.0 as a black box. It flagged **9 of 15** and none of the 3 harmless edits. The six misses were consistent rewrites (a count changed together with everything that sums to it) and loosened preregistration bars shipped with a re-pointed digest. Version 1.1.0, run from an archived folder against the same 18 copies, flagged 15 of 15 and 0 of 3. That second figure is in-sample: its first run raised a false alarm on re-indented files, and the digest rule above was written after seeing it. Each case is in `p11_audit_outside_test.json`.
+
+## Limits
+
+- The pinned comparison only protects against changes made after the audit. A value that was already wrong when the audited copies were archived is as undetectable as before.
+- 41 of the 1,075 numeric fields are tied by no published identity. A wrong value there is invisible without the raw records.
+- The criteria map is a reading of the preregistrations. Where a reviewer reads a criterion differently, they edit `p11_criteria.json` and run again; the report prints which map it used.
 
 ## Licence and citation
 

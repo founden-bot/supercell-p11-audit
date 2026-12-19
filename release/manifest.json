@@ -1,22 +1,22 @@
 {
   "name": "Supercell Open Clinical Oncology Benchmark",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "doi": "10.7303/syn79158428",
   "synapseId": "syn79158428",
-  "generatedUtc": "2026-12-19T13:49:09Z",
-  "license": "CC-BY-4.0 / CC-BY-NC-4.0 (MSK-CHORD/IMPACT derived) / Apache-2.0 (panel-coverage-guard v2.4.0) / Apache-2.0 (p11-audit 1.0.0)",
+  "generatedUtc": "2026-12-19T14:05:12Z",
+  "license": "CC-BY-4.0 / CC-BY-NC-4.0 (MSK-CHORD/IMPACT derived) / Apache-2.0 (panel-coverage-guard v2.4.0) / Apache-2.0 (p11-audit 1.1.0)",
   "governance": "AACR Project GENIE BPC ACT-5276 strictly aggregate-only; zero GENIE patient IDs",
-  "fileCount": 51,
+  "fileCount": 52,
   "files": [
     {
       "file": "CITATION.cff",
-      "bytes": 1167,
-      "sha256": "15497ce6122fcd0793d6997e520ada9fcb862579ac66297193ad396ea86670bf"
+      "bytes": 1300,
+      "sha256": "bc3f34db926d752b42e1ca3d3623da1f3883df1142ed015deaabe8e2a5c7982f"
     },
     {
       "file": "README.md",
-      "bytes": 27863,
-      "sha256": "1d49a339e153dcd9b5d450e0510ae3d5d5a928d6026a0adc1d4c39f196898226"
+      "bytes": 29148,
+      "sha256": "cd68f621fd36f42ce1b603b83d94547c343abe5b29e7c389f9e9122320b67cb6"
     },
     {
       "file": "Supercell_Open_Clinical_Oncology_Benchmark_v1.1.pdf",
@@ -75,13 +75,13 @@
     },
     {
       "file": "codemeta.json",
-      "bytes": 1341,
-      "sha256": "d05537167f5c43c00b03e2c26f86180ca2159c924d5e05771f4286f5dbb6219c"
+      "bytes": 1402,
+      "sha256": "9816529d48e29eaf37426e7fc87bf94c61ea52219e923f7f389668e068eeb07c"
     },
     {
       "file": "croissant.json",
       "bytes": 8629,
-      "sha256": "d3c901985fe55b084cd3b6881bb6b862ed94782687209c8e32e8e49004705324"
+      "sha256": "4ed08db8f993ec31a3e7ef5d9d0033ad33daf6737ee86e1f6aa6d1d45ec230d4"
     },
     {
       "file": "drug_kinds_bpc.mjs",
@@ -185,13 +185,18 @@
     },
     {
       "file": "p11_audit.py",
-      "bytes": 81183,
-      "sha256": "e93c72b5b83a1a6a54bcb690541efa8f5103a1be5006767ef4d246298de51a01"
+      "bytes": 85521,
+      "sha256": "73f35e498e25a3b68b751750774999126deaee882614fed82371efbe1d7cabe1"
     },
     {
       "file": "p11_audit_README.md",
-      "bytes": 3864,
-      "sha256": "1f7808a0a3a72f67bdbaae7eebdf7dd1e26127073ff72c5a5c6f4eded7f9709a"
+      "bytes": 5648,
+      "sha256": "25219a5b9d63458dadf3c6680335875a6caf813810c96929ddf01efaa916c633"
+    },
+    {
+      "file": "p11_audit_outside_test.json",
+      "bytes": 10714,
+      "sha256": "fc52d4f70dd6b711ce2c6a28090dd8f073f635c80446682613671390792c2442"
     },
     {
       "file": "p11_audit_report_v1.6.1.json",
@@ -200,8 +205,8 @@
     },
     {
       "file": "p11_audit_selftest.json",
-      "bytes": 32730,
-      "sha256": "bdebc78f965953f2bdc789e6e852a4bc6033381d8eb803821ea8cb1b879bee12"
+      "bytes": 32206,
+      "sha256": "aeed2482b02da6932cc774b45938c95d98cbc93b152afaa0aac073b75df5e1d5"
     },
     {
       "file": "p11_claims.json",
@@ -261,7 +266,7 @@
     {
       "file": "zenodo.json",
       "bytes": 2943,
-      "sha256": "6701a316f5a279b4a7961c2d617ff6e94fe4ba1f078b1432bb3f2e8f7779fb4f"
+      "sha256": "44d6362550e9ffda95984f726268790bc30c54be2c35a4311a2a08c3b7a6c720"
     }
   ]
 }

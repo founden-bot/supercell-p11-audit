@@ -1,27 +1,8 @@
 {
-  "toolVersion": "1.0.0",
+  "toolVersion": "1.1.0",
   "seed": 20261219,
   "cleanRelease": {
-    "contradictions": [
-      {
-        "code": "HASH_MANIFEST",
-        "severity": "error",
-        "where": "README.md",
-        "message": "SHA-256 1d49a339e153dcd9 does not match manifest 3950083a7ac084e1"
-      },
-      {
-        "code": "BYTES_MANIFEST",
-        "severity": "error",
-        "where": "README.md",
-        "message": "27863 bytes, manifest says 24659"
-      },
-      {
-        "code": "HASH_SUMS",
-        "severity": "error",
-        "where": "README.md",
-        "message": "SHA-256 does not match SHA256SUMS"
-      }
-    ],
+    "contradictions": [],
     "deviations": 12
   },
   "targeted": {
