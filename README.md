@@ -1,5 +1,7 @@
 # p11-audit 1.0.0
 
+Cite: Supercell Research (2026). p11-audit 1.0.0. DOI [10.7303/syn79168981.1](https://doi.org/10.7303/syn79168981.1). Audited data: DOI [10.7303/syn79158428](https://doi.org/10.7303/syn79158428).
+
 An offline audit of the two Program 11 verdicts of the Supercell Open Clinical Oncology Benchmark. It uses only the published aggregate files. It needs Python 3.9 or later, uses the standard library only, and makes no network calls.
 
 ## Run
