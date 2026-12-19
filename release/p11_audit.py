@@ -17,6 +17,8 @@ What it does:
      live-index slots including unjudged trials vs a closed pool with none, per-topic and per-gene rows).
   3. Grading: each preregistered criterion PASS, FAIL or NOT_ESTABLISHED, with its evidence level and reason.
      Bars are read from the preregistration file, never retyped.
+     A deliverable the result says nothing about (no link, no status, no note) is NOT_ESTABLISHED, never FAIL;
+     one the result reports without a public link showing it done is FAIL.
   4. Verdicts under the registered AND rule, in three readings (face, strict, estimand) and, for Milestone 1,
      two arm maps (the preregistered arm and the variant shipped after unblinding), against the recorded verdicts.
   5. Claims: each published headline number checked against the field, pool and scope it claims.
@@ -41,7 +43,7 @@ import re
 import sys
 from fractions import Fraction
 
-TOOL_VERSION = "1.1.0"
+TOOL_VERSION = "1.2.0"
 P11_FILES = [
     "p11_m1_preregistration.json",
     "p11_m1_trial_precision_and_adoption.json",
@@ -622,22 +624,27 @@ def grade_m1(c, pre, res, crit, arm_map, b):
         paths = c.get("paths") or [c["path"]]
         vals = [get(res, p) for p in paths]
         ok = any(satisfies(v, c["require"]) for v in vals)
-        return result(c["id"], c["label"], "PASS" if ok else "FAIL", "status", observed=[None if v is MISSING else v for v in vals],
-                      reason="" if ok else "no public link or status shows it done")
+        observed = [None if v is MISSING else v for v in vals]
+        if not ok and all(v is MISSING for v in vals):
+            # Silence is not a failure: the result says nothing either way, so the public files cannot decide.
+            return result(c["id"], c["label"], "NOT_ESTABLISHED", "absent", observed=observed,
+                          reason="the result reports nothing about it (%s absent)" % ", ".join(paths))
+        return result(c["id"], c["label"], "PASS" if ok else "FAIL", "status", observed=observed,
+                      reason="" if ok else "reported, but no public link shows it done")
     if k in ("p10", "count", "jprec", "armReported"):
         arms = crit["armMaps"][arm_map][c["arm"]]
         rows = []
         for path in arms:
             blk = norm(get(res, path))
             if blk is None:
-                rows.append({"arm": path, "status": "NOT_ESTABLISHED", "reason": "arm not reported"})
+                rows.append({"arm": path, "status": "NOT_ESTABLISHED", "evidence": "absent", "reason": "arm not reported"})
                 continue
             topics = topics_for(res, path)
             n = topics * 10 if is_num(topics) else None
             if k == "p10":
                 e, u = blk.get("elig"), blk.get("unj")
                 if not (is_num(e) and is_num(u) and n):
-                    rows.append({"arm": path, "status": "NOT_ESTABLISHED", "reason": "counts absent"})
+                    rows.append({"arm": path, "status": "NOT_ESTABLISHED", "evidence": "absent", "reason": "counts absent"})
                     continue
                 val = Fraction(e, n)
                 lo, hi = Fraction(e, n), Fraction(e + u, n)
@@ -647,14 +654,14 @@ def grade_m1(c, pre, res, crit, arm_map, b):
             elif k == "jprec":
                 e, x, i = blk.get("elig"), blk.get("excl"), blk.get("irrel")
                 if not all(is_num(v) for v in (e, x, i)) or not (e + x + i):
-                    rows.append({"arm": path, "status": "NOT_ESTABLISHED", "reason": "counts absent"})
+                    rows.append({"arm": path, "status": "NOT_ESTABLISHED", "evidence": "absent", "reason": "counts absent"})
                     continue
                 val = Fraction(e, e + x + i)
                 rows.append({"arm": path, "value": val, "status": "PASS" if compare(val, c["op"], bar) else "FAIL", "evidence": "recomputed"})
             elif k == "count":
                 v = blk.get(c["field"])
                 if not is_num(v):
-                    rows.append({"arm": path, "status": "NOT_ESTABLISHED", "reason": "%s not reported" % c["field"]})
+                    rows.append({"arm": path, "status": "NOT_ESTABLISHED", "evidence": "absent", "reason": "%s not reported" % c["field"]})
                     continue
                 row = {"arm": path, "value": v, "status": "PASS" if compare(v, c["op"], bar) else "FAIL", "evidence": "reported"}
                 cov = blk.get(c.get("coverageField")) if c.get("coverageField") else None
@@ -666,12 +673,14 @@ def grade_m1(c, pre, res, crit, arm_map, b):
                 rows.append(row)
             else:
                 v = blk.get(c["field"])
-                rows.append({"arm": path, "value": v, "evidence": "reported",
-                             "status": ("PASS" if compare(v, c["op"], bar) else "FAIL") if is_num(v) else "NOT_ESTABLISHED"})
+                if not is_num(v):
+                    rows.append({"arm": path, "status": "NOT_ESTABLISHED", "evidence": "absent", "reason": "%s not reported" % c["field"]})
+                    continue
+                rows.append({"arm": path, "value": v, "evidence": "reported", "status": "PASS" if compare(v, c["op"], bar) else "FAIL"})
         order = {"PASS": 0, "NOT_ESTABLISHED": 1, "FAIL": 2}
         best = min(rows, key=lambda r: (order[r["status"]], -float(r.get("value", 0)) if c["op"].startswith(">") else float(r.get("value", 0))))
         out = result(c["id"], c["label"], best["status"], best.get("evidence", "reported"), observed=best.get("value"), bar=bar, op=c["op"],
-                     reason=best.get("reason", ""), arm=best["arm"], arms=rows)
+                     reason=("%s: %s" % (best["arm"].split(".")[-1], best["reason"])) if best.get("reason") else "", arm=best["arm"], arms=rows)
         if "estimandStatus" in best:
             out["estimandStatus"] = best["estimandStatus"]
             out["estimand"] = best["estimand"]
@@ -719,7 +728,7 @@ def grade_m1(c, pre, res, crit, arm_map, b):
     if k == "listCount":
         v = get(res, c["path"])
         if not isinstance(v, list):
-            return result(c["id"], c["label"], "NOT_ESTABLISHED", "absent", bar=bar, op=c["op"])
+            return result(c["id"], c["label"], "NOT_ESTABLISHED", "absent", bar=bar, op=c["op"], reason="%s not reported" % c["path"])
         return result(c["id"], c["label"], "PASS" if compare(len(v), c["op"], bar) else "FAIL", "status", observed=len(v), bar=bar, op=c["op"],
                       reason="each case is named by PMID, so a reader can open it")
     if k == "assertEq":
@@ -778,7 +787,11 @@ def grade_m2(c, pre, res, crit, b):
         reason = ""
         if not ok:
             note = get(res, c.get("notePath", "")) if c.get("notePath") else MISSING
-            reason = "no public link shows it done" + (": " + note[:160] if isinstance(note, str) else "")
+            if v is MISSING and not isinstance(note, str):
+                # Silence is not a failure: neither a link nor a status note, so the public files cannot decide.
+                return result(c["id"], c["label"], "NOT_ESTABLISHED", "absent",
+                              reason="the result reports nothing about it (%s absent%s)" % (c["path"], ", no note" if c.get("notePath") else ""))
+            reason = "reported, but no public link shows it done" + (": " + note[:160] if isinstance(note, str) else "")
         return result(c["id"], c["label"], "PASS" if ok else "FAIL", "status", observed=None if v is MISSING else v, reason=reason)
     if k == "assertEq":
         return grade_assert(c, pre, res)

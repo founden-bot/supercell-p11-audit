@@ -385,7 +385,6 @@
           "path": "pillarAExternalAdoption.huggingFaceUrl",
           "require": "nonnull",
           "prereg": "pillarA_externalAdoption.huggingFaceDistribution",
-          "absentMeans": "fail",
           "notePath": "pillarAExternalAdoption.huggingFaceNote"
         },
         {

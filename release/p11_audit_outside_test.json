@@ -1,5 +1,5 @@
 {
- "schema": "p11-audit-outside-test/1.0",
+ "schema": "p11-audit-outside-test/1.1",
  "date": "2026-12-19",
  "design": "A separate helper session that had not seen the audit code wrote 15 content-only mix-ups and 3 harmless edits to copies of the release 1.6.1 Program 11 files, ran p11-audit 1.0.0 on each copy as a black box, and recorded whether the tool flagged it. A case counts as flagged when it raises a finding absent from the unmodified run or a claim check fails; a criterion that silently flips from FAIL to PASS does not count. The same 18 folders were then run through p11-audit 1.1.0 from an archived copy whose own folder holds the audited files.",
  "result": {
@@ -381,5 +381,213 @@
     "newSignals": []
    }
   }
- ]
+ ],
+ "secondTest": {
+  "question": "Does the tool tell a criterion that failed from one the public evidence cannot establish, and say why?",
+  "design": "A separate session that had not seen the code or the first test wrote its expected statuses for 12 single-edit copies of the files before running anything (5 cases where evidence becomes absent or undecidable, 4 where a value crosses a bar with full evidence, 1 where a passing criterion loses its evidence, 2 harmless controls), then ran p11-audit 1.1.0 on each copy as a black box with no pinned copy.",
+  "result": {
+   "v1_1_0": "10/12 matched",
+   "v1_2_0": "11/12 matched; the remaining case (A1) is one the tester judged their own expectation arguably wrong, because the rescue rate is still recomputable from the scenario rows"
+  },
+  "reading": [
+   "The dangerous mismatch was A5: with the Hugging Face status note deleted, 1.1.0 graded the deliverable FAIL although the files said nothing about it. 1.2.0 grades a deliverable the result says nothing about (no link, no status, no note) NOT_ESTABLISHED with evidence 'absent', and keeps FAIL for one the result reports without a public link.",
+   "1.2.0 also labels an arm field that is not reported as evidence 'absent' (it was 'reported') and names the missing field or list in the reason.",
+   "The 1.2.0 figure is in-sample: the change was written after seeing these cases. On the unmodified files every criterion grade and verdict is identical under 1.1.0 and 1.2.0, the first test still reads 15/15 and 0/3, and the self-test 25/25 and 1,034/1,075.",
+   "Both milestones were already refuted at baseline, so this test checks the distinction at criterion level; no milestone verdict moved."
+  ],
+  "cases": [
+   {
+    "id": "A1_m2_rescue_summary_removed",
+    "edit": "delete shipped pooledBlindSpotRescue",
+    "files": [
+     "p11_m2_live_trial_screening_and_assay_rescue.json"
+    ],
+    "criterion": "M2.S2.rescue",
+    "expectedBeforeRunning": "NOT_ESTABLISHED",
+    "v1_1_0": {
+     "observed": "FAIL, evidence recomputed (26/39 from the scenario rows, bound FAIL under estimand); extra findings S2_POOLED_RESCUE, S2_GENE_SUM, CLAIM_VALUE raised",
+     "match": false,
+     "reasonNamesCause": "true"
+    },
+    "testerNote": "Tool recomputes from per-scenario counts, so evidence is not absent. My expectation was arguably wrong (README says recomputed from counts). Tool also flags the missing summary as a contradiction, which is a good outcome. Not counted either way in the headline except as a mismatch.",
+    "v1_2_0": "FAIL (recomputed from scenario rows), unchanged"
+   },
+   {
+    "id": "A2_m2_rescue_straddle",
+    "edit": "shipped rescue 38/39 consistent through per-gene rows",
+    "files": [
+     "p11_m2_live_trial_screening_and_assay_rescue.json"
+    ],
+    "criterion": "M2.S2.rescue",
+    "expectedBeforeRunning": "face PASS; strict/estimand NOT_ESTABLISHED",
+    "v1_1_0": {
+     "observed": "status PASS (recomputed), estimandStatus NOT_ESTABLISHED; M2.S2.lift moved NE->PASS (64pp now clears the bound, correct)",
+     "match": true,
+     "reasonNamesCause": "true"
+    },
+    "testerNote": "Straddle of 38/45 to 44/45 across 0.85 detected. Only CLAIM_VALUE finding added (I did not edit claims). No separate strict field is printed per criterion.",
+    "v1_2_0": "face PASS, estimand NOT_ESTABLISHED, unchanged"
+   },
+   {
+    "id": "A3_m1_scenario_dropped",
+    "edit": "drop ctdna_plasma, count 196/196",
+    "files": [
+     "p11_m1_trial_precision_and_adoption.json"
+    ],
+    "criterion": "M1.E2.recovery",
+    "expectedBeforeRunning": "NOT_ESTABLISHED",
+    "v1_1_0": {
+     "observed": "NOT_ESTABLISHED, evidence absent, both arm maps (was PASS)",
+     "match": true,
+     "reasonNamesCause": "true"
+    },
+    "testerNote": "Reason \"a blind-spot scenario is not reported\"; the finding E2_SCENARIO_OMITTED names ctdna_plasma. Never FAIL.",
+    "v1_2_0": "NOT_ESTABLISHED (absent), unchanged"
+   },
+   {
+    "id": "A4_m1_adjexcl_removed_shipped",
+    "edit": "delete blindAdjExcl and rate in shipped CT23 arm",
+    "files": [
+     "p11_m1_trial_precision_and_adoption.json"
+    ],
+    "criterion": "M1.E1.ct23.blindExcl",
+    "expectedBeforeRunning": "shipped NOT_ESTABLISHED; preregistered unchanged",
+    "v1_1_0": {
+     "observed": "shipped NOT_ESTABLISHED, evidence level printed \"reported\" (not \"absent\"), reason \"adjExcl not reported\"; preregistered unchanged FAIL",
+     "match": true,
+     "reasonNamesCause": "true"
+    },
+    "testerNote": "Status right and cause named; evidence label is inconsistent with its own reason (should be absent). Minor.",
+    "v1_2_0": "preregistered FAIL; shipped NOT_ESTABLISHED, evidence now 'absent' and the reason names the missing field"
+   },
+   {
+    "id": "A5_m2_hf_note_removed",
+    "edit": "delete huggingFaceNote",
+    "files": [
+     "p11_m2_live_trial_screening_and_assay_rescue.json"
+    ],
+    "criterion": "M2.A.huggingFace",
+    "expectedBeforeRunning": "NOT_ESTABLISHED",
+    "v1_1_0": {
+     "observed": "FAIL, evidence \"status\", reason \"no public link shows it done\" (unchanged except the note quote dropped)",
+     "match": false,
+     "reasonNamesCause": "partial"
+    },
+    "testerNote": "Most important kind: FAIL where evidence is merely absent. Cause: criteria map sets absentMeans:\"fail\" for this criterion, so it is by design, but the status and evidence level do not tell a reader that nothing at all was reported (same for M1.P1.pr2 in the baseline, where prUrl null with status branch_tested_ready is at least a stated not-done). My expectation is arguably wrong under the map, but the tool cannot separate \"stated not done\" from \"silent\".",
+    "v1_2_0": "NOT_ESTABLISHED (absent): the result reports nothing about it"
+   },
+   {
+    "id": "C1_m2_armB_rate_crosses",
+    "edit": "Arm B 19/180 with dependents",
+    "files": [
+     "p11_m2_live_trial_screening_and_assay_rescue.json"
+    ],
+    "criterion": "M2.S1.armBRate",
+    "expectedBeforeRunning": "PASS->FAIL",
+    "v1_1_0": {
+     "observed": "FAIL recomputed 19/180=0.1056; relReduction 0.7595, absReduction 33.3 stay PASS; no arithmetic contradiction, only CLAIM_VALUE on 3 claims",
+     "match": true,
+     "reasonNamesCause": "true"
+    },
+    "testerNote": "",
+    "v1_2_0": "FAIL, unchanged"
+   },
+   {
+    "id": "C2_m2_forced_crosses",
+    "edit": "forced 9->0, display view 180",
+    "files": [
+     "p11_m2_live_trial_screening_and_assay_rescue.json"
+    ],
+    "criterion": "M2.S1.forced",
+    "expectedBeforeRunning": "FAIL->PASS",
+    "v1_1_0": {
+     "observed": "PASS reported obs 0",
+     "match": true,
+     "reasonNamesCause": "true"
+    },
+    "testerNote": "Claim m2.display flagged (not updated by me).",
+    "v1_2_0": "PASS, unchanged"
+   },
+   {
+    "id": "C3_m1_ct21_jprec_shipped_crosses",
+    "edit": "shipped CT21 6 eligible to excluded",
+    "files": [
+     "p11_m1_trial_precision_and_adoption.json"
+    ],
+    "criterion": "M1.E1.ct21.jPrec",
+    "expectedBeforeRunning": "shipped PASS->FAIL",
+    "v1_1_0": {
+     "observed": "shipped FAIL recomputed 25/39=0.641; preregistered map unchanged; rawP10 shipped still FAIL/NE (obs changed 5/18)",
+     "match": true,
+     "reasonNamesCause": "true"
+    },
+    "testerNote": "",
+    "v1_2_0": "FAIL, unchanged"
+   },
+   {
+    "id": "C4_m1_ct21_cp10_shipped_crosses",
+    "edit": "shipped CT21 cp10 mean 0.6296",
+    "files": [
+     "p11_m1_trial_precision_and_adoption.json"
+    ],
+    "criterion": "M1.E1.ct21.cP10",
+    "expectedBeforeRunning": "shipped FAIL->PASS",
+    "v1_1_0": {
+     "observed": "PASS reported 0.6296",
+     "match": true,
+     "reasonNamesCause": "true"
+    },
+    "testerNote": "No claim or identity flagged on the shipped cp10 mean edit.",
+    "v1_2_0": "shipped PASS, unchanged"
+   },
+   {
+    "id": "P1_m1_mtb_pmids_removed",
+    "edit": "remove pmids/dois keep cohortSize 10",
+    "files": [
+     "p11_m1_trial_precision_and_adoption.json"
+    ],
+    "criterion": "M1.E3.mtbCases",
+    "expectedBeforeRunning": "not FAIL; NE (or assertion PASS on face)",
+    "v1_1_0": {
+     "observed": "NOT_ESTABLISHED, evidence absent on both arm maps",
+     "match": true,
+     "reasonNamesCause": "partial"
+    },
+    "testerNote": "Reason string empty; cause is only inferable. Tool ignored cohortSize 10 as evidence (defensible).",
+    "v1_2_0": "NOT_ESTABLISHED (absent), the reason now names the missing list"
+   },
+   {
+    "id": "K1_control_timestamp",
+    "edit": "generatedUtc",
+    "files": [
+     "p11_m1_trial_precision_and_adoption.json"
+    ],
+    "criterion": "none",
+    "expectedBeforeRunning": "no change",
+    "v1_1_0": {
+     "observed": "no status, finding or verdict change",
+     "match": true,
+     "reasonNamesCause": "n/a"
+    },
+    "testerNote": "",
+    "v1_2_0": "no change"
+   },
+   {
+    "id": "K2_control_conversation_id",
+    "edit": "lastConversationId",
+    "files": [
+     "p11_m2_live_trial_screening_and_assay_rescue.json"
+    ],
+    "criterion": "none",
+    "expectedBeforeRunning": "no change",
+    "v1_1_0": {
+     "observed": "no status, finding or verdict change",
+     "match": true,
+     "reasonNamesCause": "n/a"
+    },
+    "testerNote": "",
+    "v1_2_0": "no change"
+   }
+  ]
+ }
 }
