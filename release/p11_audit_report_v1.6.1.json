@@ -1,0 +1,1276 @@
+{
+  "tool": "p11-audit",
+  "toolVersion": "1.0.0",
+  "release": "1.6.1",
+  "criteriaSha256": "cbf87048344c27fb3d9186a61e7bdfe7eff557e470074d8d9dab59add7e0d7e5",
+  "findings": [
+    {
+      "code": "RELEASE",
+      "severity": "note",
+      "where": "manifest.json",
+      "message": "Release 1.6.1, 44 files listed, DOI 10.7303/syn79158428"
+    },
+    {
+      "code": "FILES_CHECKED",
+      "severity": "note",
+      "where": "manifest.json",
+      "message": "44 of 44 listed files present here and checked"
+    },
+    {
+      "code": "ARM_SUBSTITUTION",
+      "severity": "deviation",
+      "where": "p11_m1_trial_precision_and_adoption.json:shipped arm map",
+      "message": "CT 2021-22 shipped-variant screener is gemini-helium-low; the preregistration names claude-sonnet-5-5-low."
+    },
+    {
+      "code": "ARM_SUBSTITUTION",
+      "severity": "deviation",
+      "where": "p11_m1_trial_precision_and_adoption.json:shipped arm map",
+      "message": "Arm chosen after unblinding."
+    },
+    {
+      "code": "EXPLORATORY",
+      "severity": "deviation",
+      "where": "p11_m1_trial_precision_and_adoption.json:pillar2TrialPrecisionAt10.e1ClosedCorpusTrialGpt100PctJudged",
+      "message": "The closed, fully judged TrialGPT pool is not among the preregistered endpoints (E1 names only live-index CT 2023 and CT 2021-22)."
+    },
+    {
+      "code": "BASELINE_DENOMINATOR",
+      "severity": "deviation",
+      "where": "p11_m1_trial_precision_and_adoption.json:pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.baseline_6b249fe2_s2_v2_filter",
+      "message": "preregistration states the baseline as 6/50; the result reports 6/46 adjudicated (rate 0.1304)"
+    },
+    {
+      "code": "E2_COHORT_VS_PREREG",
+      "severity": "deviation",
+      "where": "p11_m1_trial_precision_and_adoption.json:pillar2TrialPrecisionAt10.e2LiveBiomarkerTrialAssayGuard.totalLiveRecruitingTrials",
+      "message": "98 trials reported; the preregistration names 56"
+    },
+    {
+      "code": "E2_SCENARIO_OMITTED",
+      "severity": "deviation",
+      "where": "p11_m1_trial_precision_and_adoption.json:pillar2TrialPrecisionAt10.e2LiveBiomarkerTrialAssayGuard.scenarioMatrix.contraindicated_receptor_stage_control",
+      "message": "preregistered scenario contraindicated_receptor_stage_control is not reported"
+    },
+    {
+      "code": "S2_PLANNED_VS_RUN",
+      "severity": "deviation",
+      "where": "p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.trialsTotal",
+      "message": "13 trials run of 15 preregistered (150 planned calls, 130 made)"
+    },
+    {
+      "code": "S2_GENE_SHORT",
+      "severity": "deviation",
+      "where": "p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.perGeneBreakdown.RB1",
+      "message": "1 of 3 preregistered trials"
+    },
+    {
+      "code": "EXPLORATORY",
+      "severity": "deviation",
+      "where": "p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.settingEligibleStratum",
+      "message": "Stratum defined after unblinding; not in the preregistration."
+    },
+    {
+      "code": "EXPLORATORY",
+      "severity": "deviation",
+      "where": "p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.strictlyHomdelGatedStratum",
+      "message": "Stratum defined after unblinding; not in the preregistration."
+    },
+    {
+      "code": "EXPLORATORY",
+      "severity": "deviation",
+      "where": "p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.contraindicatedSettingSafety",
+      "message": "Safety split defined after unblinding; not in the preregistration."
+    },
+    {
+      "code": "EXPLORATORY",
+      "severity": "deviation",
+      "where": "p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.armB_clinical_non_excluded_top5",
+      "message": "Filtered display view (forced slots removed before a clinician sees the list). The preregistered bars are on all ranked top-5 slots."
+    },
+    {
+      "code": "VERDICT_MISMATCH",
+      "severity": "error",
+      "where": "M1",
+      "message": "recorded 'inconclusive'; recomputed 'refuted' under the registered rule on the preregistered arm (readings across arm maps: refuted)"
+    }
+  ],
+  "criteria": {
+    "M1": {
+      "preregistered": [
+        {
+          "id": "M1.P1.package",
+          "label": "Installable package released",
+          "status": "PASS",
+          "evidence": "status",
+          "observed": [
+            "https://github.com/founden-bot/panel-coverage-guard/releases/tag/v2.4.0"
+          ],
+          "bar": null,
+          "op": null,
+          "reason": ""
+        },
+        {
+          "id": "M1.P1.biotools",
+          "label": "bio.tools record verified and updated",
+          "status": "PASS",
+          "evidence": "status",
+          "observed": [
+            true
+          ],
+          "bar": null,
+          "op": null,
+          "reason": ""
+        },
+        {
+          "id": "M1.P1.fairsharing",
+          "label": "FAIRsharing required curation submitted for curator approval",
+          "status": "PASS",
+          "evidence": "status",
+          "observed": [
+            [
+              "Browse benchmark and clinical atlases",
+              "Download Open Benchmark v1 packet and panel-coverage-guard"
+            ]
+          ],
+          "bar": null,
+          "op": null,
+          "reason": ""
+        },
+        {
+          "id": "M1.P1.verifier",
+          "label": "Zero-PHI verifier API and page shipped",
+          "status": "PASS",
+          "evidence": "status",
+          "observed": [
+            "/api/panel-guard"
+          ],
+          "bar": null,
+          "op": null,
+          "reason": ""
+        },
+        {
+          "id": "M1.P1.pr1",
+          "label": "Upstream PR 1 (gnomeR) opened",
+          "status": "PASS",
+          "evidence": "status",
+          "observed": [
+            "https://github.com/MSKCC-Epi-Bio/gnomeR/pull/358"
+          ],
+          "bar": null,
+          "op": null,
+          "reason": ""
+        },
+        {
+          "id": "M1.P1.pr2",
+          "label": "Second upstream PR (cBioPortalData #109 or cbioportal-core #244) opened",
+          "status": "FAIL",
+          "evidence": "status",
+          "observed": [
+            null,
+            null
+          ],
+          "bar": null,
+          "op": null,
+          "reason": "no public link or status shows it done"
+        },
+        {
+          "id": "M1.E1.ct23.rawP10",
+          "label": "Held-out CT 2023 raw P@10 >= bar",
+          "status": "FAIL",
+          "evidence": "recomputed",
+          "observed": {
+            "num": 17,
+            "den": 50,
+            "value": 0.34
+          },
+          "bar": 0.46,
+          "op": ">=",
+          "reason": "",
+          "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s1_v3_plus_s2_v3_filter",
+          "arms": [
+            {
+              "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s1_v3_plus_s2_v3_filter",
+              "value": {
+                "num": 17,
+                "den": 50,
+                "value": 0.34
+              },
+              "status": "FAIL",
+              "estimand": [
+                {
+                  "num": 17,
+                  "den": 50,
+                  "value": 0.34
+                },
+                {
+                  "num": 47,
+                  "den": 50,
+                  "value": 0.94
+                }
+              ],
+              "estimandStatus": "NOT_ESTABLISHED",
+              "evidence": "recomputed",
+              "note": "30 of 50 slots unjudged; precision with unjudged unknown lies in [0.340, 0.940]"
+            },
+            {
+              "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s1_v3_plus_s2_v3_fused",
+              "value": {
+                "num": 3,
+                "den": 10,
+                "value": 0.3
+              },
+              "status": "FAIL",
+              "estimand": [
+                {
+                  "num": 3,
+                  "den": 10,
+                  "value": 0.3
+                },
+                {
+                  "num": 47,
+                  "den": 50,
+                  "value": 0.94
+                }
+              ],
+              "estimandStatus": "NOT_ESTABLISHED",
+              "evidence": "recomputed",
+              "note": "32 of 50 slots unjudged; precision with unjudged unknown lies in [0.300, 0.940]"
+            }
+          ],
+          "estimandStatus": "NOT_ESTABLISHED",
+          "estimand": [
+            {
+              "num": 17,
+              "den": 50,
+              "value": 0.34
+            },
+            {
+              "num": 47,
+              "den": 50,
+              "value": 0.94
+            }
+          ]
+        },
+        {
+          "id": "M1.E1.ct23.blindExcl",
+          "label": "Held-out CT 2023 blind-adjudicated exclusions in top 10 <= bar",
+          "status": "FAIL",
+          "evidence": "reported",
+          "observed": 8,
+          "bar": 6,
+          "op": "<=",
+          "reason": "",
+          "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s1_v3_plus_s2_v3_fused",
+          "arms": [
+            {
+              "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s1_v3_plus_s2_v3_filter",
+              "value": 11,
+              "status": "FAIL",
+              "evidence": "reported"
+            },
+            {
+              "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s1_v3_plus_s2_v3_fused",
+              "value": 8,
+              "status": "FAIL",
+              "evidence": "reported"
+            }
+          ]
+        },
+        {
+          "id": "M1.E1.ct23.forced",
+          "label": "Held-out CT 2023 forced exclusions <= bar",
+          "status": "PASS",
+          "evidence": "reported",
+          "observed": 0,
+          "bar": 0,
+          "op": "<=",
+          "reason": "",
+          "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s1_v3_plus_s2_v3_filter",
+          "arms": [
+            {
+              "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s1_v3_plus_s2_v3_filter",
+              "value": 0,
+              "status": "PASS",
+              "evidence": "reported"
+            },
+            {
+              "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s1_v3_plus_s2_v3_fused",
+              "value": 0,
+              "status": "PASS",
+              "evidence": "reported"
+            }
+          ]
+        },
+        {
+          "id": "M1.E1.ct23.anchorCal",
+          "label": "Held-out CT 2023 adjudicator anchor calibration accuracy >= bar",
+          "status": "NOT_ESTABLISHED",
+          "evidence": "absent",
+          "observed": null,
+          "bar": 0.8,
+          "op": ">=",
+          "reason": "the preregistered bar has no reported value in the result"
+        },
+        {
+          "id": "M1.E1.ct21.rawP10",
+          "label": "CT 2021-22 raw P@10 >= bar",
+          "status": "FAIL",
+          "evidence": "recomputed",
+          "observed": {
+            "num": 5,
+            "den": 18,
+            "value": 0.277778
+          },
+          "bar": 0.4,
+          "op": ">=",
+          "reason": "",
+          "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s1_v3_plus_s2_v3_claude_fused",
+          "arms": [
+            {
+              "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s1_v3_plus_s2_v3_claude_filter",
+              "value": {
+                "num": 2,
+                "den": 9,
+                "value": 0.222222
+              },
+              "status": "FAIL",
+              "estimand": [
+                {
+                  "num": 2,
+                  "den": 9,
+                  "value": 0.222222
+                },
+                {
+                  "num": 73,
+                  "den": 90,
+                  "value": 0.811111
+                }
+              ],
+              "estimandStatus": "NOT_ESTABLISHED",
+              "evidence": "recomputed",
+              "note": "53 of 90 slots unjudged; precision with unjudged unknown lies in [0.222, 0.811]"
+            },
+            {
+              "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s1_v3_plus_s2_v3_claude_fused",
+              "value": {
+                "num": 5,
+                "den": 18,
+                "value": 0.277778
+              },
+              "status": "FAIL",
+              "estimand": [
+                {
+                  "num": 5,
+                  "den": 18,
+                  "value": 0.277778
+                },
+                {
+                  "num": 73,
+                  "den": 90,
+                  "value": 0.811111
+                }
+              ],
+              "estimandStatus": "NOT_ESTABLISHED",
+              "evidence": "recomputed",
+              "note": "48 of 90 slots unjudged; precision with unjudged unknown lies in [0.278, 0.811]"
+            }
+          ],
+          "estimandStatus": "NOT_ESTABLISHED",
+          "estimand": [
+            {
+              "num": 5,
+              "den": 18,
+              "value": 0.277778
+            },
+            {
+              "num": 73,
+              "den": 90,
+              "value": 0.811111
+            }
+          ]
+        },
+        {
+          "id": "M1.E1.ct21.jPrec",
+          "label": "CT 2021-22 judged precision >= bar",
+          "status": "FAIL",
+          "evidence": "recomputed",
+          "observed": {
+            "num": 25,
+            "den": 42,
+            "value": 0.595238
+          },
+          "bar": 0.7,
+          "op": ">=",
+          "reason": "",
+          "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s1_v3_plus_s2_v3_claude_fused",
+          "arms": [
+            {
+              "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s1_v3_plus_s2_v3_claude_filter",
+              "value": {
+                "num": 20,
+                "den": 37,
+                "value": 0.540541
+              },
+              "status": "FAIL",
+              "evidence": "recomputed"
+            },
+            {
+              "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s1_v3_plus_s2_v3_claude_fused",
+              "value": {
+                "num": 25,
+                "den": 42,
+                "value": 0.595238
+              },
+              "status": "FAIL",
+              "evidence": "recomputed"
+            }
+          ]
+        },
+        {
+          "id": "M1.E1.ct21.cP10",
+          "label": "CT 2021-22 condensed P@10 >= bar",
+          "status": "FAIL",
+          "evidence": "reported",
+          "observed": 0.5296,
+          "bar": 0.6,
+          "op": ">=",
+          "reason": "",
+          "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s1_v3_plus_s2_v3_claude_filter",
+          "arms": [
+            {
+              "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s1_v3_plus_s2_v3_claude_filter",
+              "value": 0.5296,
+              "evidence": "reported",
+              "status": "FAIL"
+            },
+            {
+              "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s1_v3_plus_s2_v3_claude_fused",
+              "value": 0.5185,
+              "evidence": "reported",
+              "status": "FAIL"
+            }
+          ]
+        },
+        {
+          "id": "M1.E1.ct21.forced",
+          "label": "CT 2021-22 forced exclusions <= bar",
+          "status": "PASS",
+          "evidence": "reported",
+          "observed": 0,
+          "bar": 0,
+          "op": "<=",
+          "reason": "",
+          "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s1_v3_plus_s2_v3_claude_filter",
+          "arms": [
+            {
+              "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s1_v3_plus_s2_v3_claude_filter",
+              "value": 0,
+              "status": "PASS",
+              "evidence": "reported"
+            },
+            {
+              "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s1_v3_plus_s2_v3_claude_fused",
+              "value": 0,
+              "status": "PASS",
+              "evidence": "reported"
+            }
+          ]
+        },
+        {
+          "id": "M1.E2.recovery",
+          "label": "Live biomarker trials: reflex recovery across blind-spot scenarios >= bar",
+          "status": "PASS",
+          "evidence": "recomputed",
+          "observed": {
+            "num": 1,
+            "den": 1,
+            "value": 1.0
+          },
+          "bar": 0.9,
+          "op": ">=",
+          "reason": "",
+          "deviation": "98 trials reported, 56 preregistered; the preregistered set is not reported on its own"
+        },
+        {
+          "id": "M1.E2.controls",
+          "label": "Live biomarker trials: false promotion on every preregistered control <= bar",
+          "status": "NOT_ESTABLISHED",
+          "evidence": "absent",
+          "observed": "high_purity_assayed_diploid_control false promotion 0; contraindicated_receptor_stage_control not reported",
+          "bar": 0.0,
+          "op": "<=",
+          "reason": "a preregistered control is not reported"
+        },
+        {
+          "id": "M1.E3.mtbCases",
+          "label": "Published MTB cases >= bar",
+          "status": "PASS",
+          "evidence": "status",
+          "observed": 10,
+          "bar": 10,
+          "op": ">=",
+          "reason": "each case is named by PMID, so a reader can open it"
+        },
+        {
+          "id": "M1.E3.cert",
+          "label": "All-25-programs certification equals bar",
+          "status": "PASS",
+          "evidence": "assertion",
+          "observed": "125/125",
+          "bar": "125/125",
+          "op": "==",
+          "reason": "stated without public per-test data"
+        },
+        {
+          "id": "M1.E3.evictions",
+          "label": "Responder evictions equal bar",
+          "status": "PASS",
+          "evidence": "assertion",
+          "observed": 0,
+          "bar": 0,
+          "op": "==",
+          "reason": "stated without public per-test data"
+        }
+      ],
+      "shipped": [
+        {
+          "id": "M1.P1.package",
+          "label": "Installable package released",
+          "status": "PASS",
+          "evidence": "status",
+          "observed": [
+            "https://github.com/founden-bot/panel-coverage-guard/releases/tag/v2.4.0"
+          ],
+          "bar": null,
+          "op": null,
+          "reason": ""
+        },
+        {
+          "id": "M1.P1.biotools",
+          "label": "bio.tools record verified and updated",
+          "status": "PASS",
+          "evidence": "status",
+          "observed": [
+            true
+          ],
+          "bar": null,
+          "op": null,
+          "reason": ""
+        },
+        {
+          "id": "M1.P1.fairsharing",
+          "label": "FAIRsharing required curation submitted for curator approval",
+          "status": "PASS",
+          "evidence": "status",
+          "observed": [
+            [
+              "Browse benchmark and clinical atlases",
+              "Download Open Benchmark v1 packet and panel-coverage-guard"
+            ]
+          ],
+          "bar": null,
+          "op": null,
+          "reason": ""
+        },
+        {
+          "id": "M1.P1.verifier",
+          "label": "Zero-PHI verifier API and page shipped",
+          "status": "PASS",
+          "evidence": "status",
+          "observed": [
+            "/api/panel-guard"
+          ],
+          "bar": null,
+          "op": null,
+          "reason": ""
+        },
+        {
+          "id": "M1.P1.pr1",
+          "label": "Upstream PR 1 (gnomeR) opened",
+          "status": "PASS",
+          "evidence": "status",
+          "observed": [
+            "https://github.com/MSKCC-Epi-Bio/gnomeR/pull/358"
+          ],
+          "bar": null,
+          "op": null,
+          "reason": ""
+        },
+        {
+          "id": "M1.P1.pr2",
+          "label": "Second upstream PR (cBioPortalData #109 or cbioportal-core #244) opened",
+          "status": "FAIL",
+          "evidence": "status",
+          "observed": [
+            null,
+            null
+          ],
+          "bar": null,
+          "op": null,
+          "reason": "no public link or status shows it done"
+        },
+        {
+          "id": "M1.E1.ct23.rawP10",
+          "label": "Held-out CT 2023 raw P@10 >= bar",
+          "status": "FAIL",
+          "evidence": "recomputed",
+          "observed": {
+            "num": 9,
+            "den": 25,
+            "value": 0.36
+          },
+          "bar": 0.46,
+          "op": ">=",
+          "reason": "",
+          "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s2_v3_on_step1b_fused",
+          "arms": [
+            {
+              "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s2_v3_on_step1b_fused",
+              "value": {
+                "num": 9,
+                "den": 25,
+                "value": 0.36
+              },
+              "status": "FAIL",
+              "estimand": [
+                {
+                  "num": 9,
+                  "den": 25,
+                  "value": 0.36
+                },
+                {
+                  "num": 47,
+                  "den": 50,
+                  "value": 0.94
+                }
+              ],
+              "estimandStatus": "NOT_ESTABLISHED",
+              "evidence": "recomputed",
+              "note": "29 of 50 slots unjudged; precision with unjudged unknown lies in [0.360, 0.940]"
+            }
+          ],
+          "estimandStatus": "NOT_ESTABLISHED",
+          "estimand": [
+            {
+              "num": 9,
+              "den": 25,
+              "value": 0.36
+            },
+            {
+              "num": 47,
+              "den": 50,
+              "value": 0.94
+            }
+          ]
+        },
+        {
+          "id": "M1.E1.ct23.blindExcl",
+          "label": "Held-out CT 2023 blind-adjudicated exclusions in top 10 <= bar",
+          "status": "PASS",
+          "evidence": "reported",
+          "observed": 6,
+          "bar": 6,
+          "op": "<=",
+          "reason": "",
+          "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s2_v3_on_step1b_fused",
+          "arms": [
+            {
+              "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s2_v3_on_step1b_fused",
+              "value": 6,
+              "status": "PASS",
+              "evidence": "reported"
+            }
+          ]
+        },
+        {
+          "id": "M1.E1.ct23.forced",
+          "label": "Held-out CT 2023 forced exclusions <= bar",
+          "status": "PASS",
+          "evidence": "reported",
+          "observed": 0,
+          "bar": 0,
+          "op": "<=",
+          "reason": "",
+          "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s2_v3_on_step1b_fused",
+          "arms": [
+            {
+              "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s2_v3_on_step1b_fused",
+              "value": 0,
+              "status": "PASS",
+              "evidence": "reported"
+            }
+          ]
+        },
+        {
+          "id": "M1.E1.ct23.anchorCal",
+          "label": "Held-out CT 2023 adjudicator anchor calibration accuracy >= bar",
+          "status": "NOT_ESTABLISHED",
+          "evidence": "absent",
+          "observed": null,
+          "bar": 0.8,
+          "op": ">=",
+          "reason": "the preregistered bar has no reported value in the result"
+        },
+        {
+          "id": "M1.E1.ct21.rawP10",
+          "label": "CT 2021-22 raw P@10 >= bar",
+          "status": "FAIL",
+          "evidence": "recomputed",
+          "observed": {
+            "num": 31,
+            "den": 90,
+            "value": 0.344444
+          },
+          "bar": 0.4,
+          "op": ">=",
+          "reason": "",
+          "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s2_v3_on_step1b_gemini_helium.s1b_v3_fused",
+          "arms": [
+            {
+              "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s2_v3_on_step1b_gemini_helium.s1b_v3_fused",
+              "value": {
+                "num": 31,
+                "den": 90,
+                "value": 0.344444
+              },
+              "status": "FAIL",
+              "estimand": [
+                {
+                  "num": 31,
+                  "den": 90,
+                  "value": 0.344444
+                },
+                {
+                  "num": 41,
+                  "den": 45,
+                  "value": 0.911111
+                }
+              ],
+              "estimandStatus": "NOT_ESTABLISHED",
+              "evidence": "recomputed",
+              "note": "51 of 90 slots unjudged; precision with unjudged unknown lies in [0.344, 0.911]"
+            }
+          ],
+          "estimandStatus": "NOT_ESTABLISHED",
+          "estimand": [
+            {
+              "num": 31,
+              "den": 90,
+              "value": 0.344444
+            },
+            {
+              "num": 41,
+              "den": 45,
+              "value": 0.911111
+            }
+          ]
+        },
+        {
+          "id": "M1.E1.ct21.jPrec",
+          "label": "CT 2021-22 judged precision >= bar",
+          "status": "PASS",
+          "evidence": "recomputed",
+          "observed": {
+            "num": 31,
+            "den": 39,
+            "value": 0.794872
+          },
+          "bar": 0.7,
+          "op": ">=",
+          "reason": "",
+          "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s2_v3_on_step1b_gemini_helium.s1b_v3_fused",
+          "arms": [
+            {
+              "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s2_v3_on_step1b_gemini_helium.s1b_v3_fused",
+              "value": {
+                "num": 31,
+                "den": 39,
+                "value": 0.794872
+              },
+              "status": "PASS",
+              "evidence": "recomputed"
+            }
+          ]
+        },
+        {
+          "id": "M1.E1.ct21.cP10",
+          "label": "CT 2021-22 condensed P@10 >= bar",
+          "status": "FAIL",
+          "evidence": "reported",
+          "observed": 0.5963,
+          "bar": 0.6,
+          "op": ">=",
+          "reason": "",
+          "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s2_v3_on_step1b_gemini_helium.s1b_v3_fused",
+          "arms": [
+            {
+              "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s2_v3_on_step1b_gemini_helium.s1b_v3_fused",
+              "value": 0.5963,
+              "evidence": "reported",
+              "status": "FAIL"
+            }
+          ]
+        },
+        {
+          "id": "M1.E1.ct21.forced",
+          "label": "CT 2021-22 forced exclusions <= bar",
+          "status": "PASS",
+          "evidence": "reported",
+          "observed": 0,
+          "bar": 0,
+          "op": "<=",
+          "reason": "",
+          "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s2_v3_on_step1b_gemini_helium.s1b_v3_fused",
+          "arms": [
+            {
+              "arm": "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s2_v3_on_step1b_gemini_helium.s1b_v3_fused",
+              "value": 0,
+              "status": "PASS",
+              "evidence": "reported"
+            }
+          ]
+        },
+        {
+          "id": "M1.E2.recovery",
+          "label": "Live biomarker trials: reflex recovery across blind-spot scenarios >= bar",
+          "status": "PASS",
+          "evidence": "recomputed",
+          "observed": {
+            "num": 1,
+            "den": 1,
+            "value": 1.0
+          },
+          "bar": 0.9,
+          "op": ">=",
+          "reason": "",
+          "deviation": "98 trials reported, 56 preregistered; the preregistered set is not reported on its own"
+        },
+        {
+          "id": "M1.E2.controls",
+          "label": "Live biomarker trials: false promotion on every preregistered control <= bar",
+          "status": "NOT_ESTABLISHED",
+          "evidence": "absent",
+          "observed": "high_purity_assayed_diploid_control false promotion 0; contraindicated_receptor_stage_control not reported",
+          "bar": 0.0,
+          "op": "<=",
+          "reason": "a preregistered control is not reported"
+        },
+        {
+          "id": "M1.E3.mtbCases",
+          "label": "Published MTB cases >= bar",
+          "status": "PASS",
+          "evidence": "status",
+          "observed": 10,
+          "bar": 10,
+          "op": ">=",
+          "reason": "each case is named by PMID, so a reader can open it"
+        },
+        {
+          "id": "M1.E3.cert",
+          "label": "All-25-programs certification equals bar",
+          "status": "PASS",
+          "evidence": "assertion",
+          "observed": "125/125",
+          "bar": "125/125",
+          "op": "==",
+          "reason": "stated without public per-test data"
+        },
+        {
+          "id": "M1.E3.evictions",
+          "label": "Responder evictions equal bar",
+          "status": "PASS",
+          "evidence": "assertion",
+          "observed": 0,
+          "bar": 0,
+          "op": "==",
+          "reason": "stated without public per-test data"
+        }
+      ]
+    },
+    "M2": {
+      "single": [
+        {
+          "id": "M2.S1.relReduction",
+          "label": "Sub-study 1: relative reduction in blind top-5 exclusions >= bar",
+          "status": "PASS",
+          "evidence": "recomputed",
+          "observed": {
+            "num": 61,
+            "den": 79,
+            "value": 0.772152
+          },
+          "bar": 0.5,
+          "op": ">=",
+          "reason": "on 79/180 and 18/180 ranked top-5 slots"
+        },
+        {
+          "id": "M2.S1.absReduction",
+          "label": "Sub-study 1: absolute reduction (pp) >= bar",
+          "status": "PASS",
+          "evidence": "recomputed",
+          "observed": {
+            "num": 305,
+            "den": 9,
+            "value": 33.888889
+          },
+          "bar": 10.0,
+          "op": ">=",
+          "reason": "on 79/180 and 18/180 ranked top-5 slots"
+        },
+        {
+          "id": "M2.S1.armBRate",
+          "label": "Sub-study 1: Arm B blind top-5 exclusion rate <= bar",
+          "status": "PASS",
+          "evidence": "recomputed",
+          "observed": {
+            "num": 1,
+            "den": 10,
+            "value": 0.1
+          },
+          "bar": 0.1,
+          "op": "<=",
+          "reason": "on 79/180 and 18/180 ranked top-5 slots"
+        },
+        {
+          "id": "M2.S1.armBEligible",
+          "label": "Sub-study 1: Arm B eligible slots >= bar",
+          "status": "PASS",
+          "evidence": "recomputed",
+          "observed": 162,
+          "bar": 1,
+          "op": ">=",
+          "reason": "on 79/180 and 18/180 ranked top-5 slots"
+        },
+        {
+          "id": "M2.S1.forced",
+          "label": "Sub-study 1: forced exclusions in Arm B top 5 <= bar",
+          "status": "FAIL",
+          "evidence": "reported",
+          "observed": 9,
+          "bar": 0,
+          "op": "<=",
+          "reason": "Arm B padded its top 5 with trials its own screener excluded"
+        },
+        {
+          "id": "M2.S2.rescue",
+          "label": "Sub-study 2: shipped pooled blind-spot rescue >= bar",
+          "status": "FAIL",
+          "evidence": "recomputed",
+          "observed": {
+            "num": 2,
+            "den": 3,
+            "value": 0.666667
+          },
+          "bar": 0.85,
+          "op": ">=",
+          "reason": "on the 13 trials run",
+          "deviation": "13 of 15 preregistered trials run",
+          "estimand": [
+            {
+              "num": 26,
+              "den": 45,
+              "value": 0.577778
+            },
+            {
+              "num": 32,
+              "den": 45,
+              "value": 0.711111
+            }
+          ],
+          "estimandStatus": "FAIL",
+          "estimandNote": "if the 2 unrun trials had any outcome"
+        },
+        {
+          "id": "M2.S2.lift",
+          "label": "Sub-study 2: rescue lift over baseline (pp) >= bar",
+          "status": "PASS",
+          "evidence": "recomputed",
+          "observed": {
+            "num": 100,
+            "den": 3,
+            "value": 33.333333
+          },
+          "bar": 30.0,
+          "op": ">=",
+          "reason": "on the 13 trials run",
+          "deviation": "13 of 15 preregistered trials run",
+          "estimand": [
+            {
+              "num": 140,
+              "den": 9,
+              "value": 15.555556
+            },
+            {
+              "num": 380,
+              "den": 9,
+              "value": 42.222222
+            }
+          ],
+          "estimandStatus": "NOT_ESTABLISHED",
+          "estimandNote": "if the 2 unrun trials had any outcome"
+        },
+        {
+          "id": "M2.S2.specificity",
+          "label": "Sub-study 2: high-purity diploid specificity >= bar",
+          "status": "FAIL",
+          "evidence": "recomputed",
+          "observed": {
+            "num": 10,
+            "den": 13,
+            "value": 0.769231
+          },
+          "bar": 0.85,
+          "op": ">=",
+          "reason": "on the 13 trials run",
+          "deviation": "13 of 15 preregistered trials run",
+          "estimand": [
+            {
+              "num": 2,
+              "den": 3,
+              "value": 0.666667
+            },
+            {
+              "num": 4,
+              "den": 5,
+              "value": 0.8
+            }
+          ],
+          "estimandStatus": "FAIL",
+          "estimandNote": "if the 2 unrun trials had any outcome"
+        },
+        {
+          "id": "M2.S2.recall",
+          "label": "Sub-study 2: confirmed homdel recall >= bar",
+          "status": "FAIL",
+          "evidence": "recomputed",
+          "observed": {
+            "num": 9,
+            "den": 13,
+            "value": 0.692308
+          },
+          "bar": 1.0,
+          "op": ">=",
+          "reason": "on the 13 trials run",
+          "deviation": "13 of 15 preregistered trials run",
+          "estimand": [
+            {
+              "num": 3,
+              "den": 5,
+              "value": 0.6
+            },
+            {
+              "num": 11,
+              "den": 15,
+              "value": 0.733333
+            }
+          ],
+          "estimandStatus": "FAIL",
+          "estimandNote": "if the 2 unrun trials had any outcome"
+        },
+        {
+          "id": "M2.A.pr2",
+          "label": "Pillar A: PR 2 (cBioPortalData #109) opened",
+          "status": "FAIL",
+          "evidence": "status",
+          "observed": null,
+          "bar": null,
+          "op": null,
+          "reason": "no public link shows it done"
+        },
+        {
+          "id": "M2.A.pr3",
+          "label": "Pillar A: PR 3 (cbioportal-core #244) opened",
+          "status": "FAIL",
+          "evidence": "status",
+          "observed": null,
+          "bar": null,
+          "op": null,
+          "reason": "no public link shows it done"
+        },
+        {
+          "id": "M2.A.huggingFace",
+          "label": "Pillar A: Hugging Face dataset published",
+          "status": "FAIL",
+          "evidence": "status",
+          "observed": null,
+          "bar": null,
+          "op": null,
+          "reason": "no public link shows it done: Saved hello@supercell.im HF signup was never confirmed and fresh HF registration triggers hCaptcha (founder-only); stopped browser run cleanly without interrupt"
+        },
+        {
+          "id": "M2.Z.cert",
+          "label": "Zero regression: all-25-programs certification",
+          "status": "NOT_ESTABLISHED",
+          "evidence": "absent",
+          "observed": null,
+          "bar": "125/125",
+          "op": "==",
+          "reason": "not reported in this milestone's result"
+        },
+        {
+          "id": "M2.Z.evictions",
+          "label": "Zero regression: responder evictions",
+          "status": "NOT_ESTABLISHED",
+          "evidence": "absent",
+          "observed": null,
+          "bar": 0,
+          "op": "==",
+          "reason": "not reported in this milestone's result"
+        },
+        {
+          "id": "M2.Z.emDash",
+          "label": "Zero em-dashes in the public files",
+          "status": "PASS",
+          "evidence": "recomputed",
+          "observed": "none found",
+          "bar": true,
+          "op": "==",
+          "reason": "scanned every text file present in this folder"
+        },
+        {
+          "id": "M2.Z.genieIds",
+          "label": "Zero GENIE patient IDs in the public files",
+          "status": "PASS",
+          "evidence": "recomputed",
+          "observed": "none found",
+          "bar": true,
+          "op": "==",
+          "reason": "scanned every text file present in this folder"
+        }
+      ]
+    }
+  },
+  "verdicts": {
+    "M1": {
+      "preregistered": {
+        "face": "refuted",
+        "strict": "refuted",
+        "estimand": "refuted"
+      },
+      "shipped": {
+        "face": "refuted",
+        "strict": "refuted",
+        "estimand": "refuted"
+      },
+      "recorded": "inconclusive"
+    },
+    "M2": {
+      "single": {
+        "face": "refuted",
+        "strict": "refuted",
+        "estimand": "refuted"
+      },
+      "recorded": "refuted"
+    }
+  },
+  "claims": [
+    {
+      "id": "m2.top5.armA",
+      "text": "Blind top-5 exclusions 79/180 (43.9%)",
+      "value": "79/180",
+      "ok": true,
+      "issues": []
+    },
+    {
+      "id": "m2.top5.armB",
+      "text": "-> 18/180 (10.0%)",
+      "value": "18/180",
+      "ok": true,
+      "issues": []
+    },
+    {
+      "id": "m2.relative",
+      "text": "-77.2% relative",
+      "value": "0.7722",
+      "ok": true,
+      "issues": []
+    },
+    {
+      "id": "m2.display",
+      "text": "Clinician-facing non-excluded top 5: 9/171 (5.3%) judged excluded",
+      "value": "9/171",
+      "ok": true,
+      "issues": []
+    },
+    {
+      "id": "m2.rescue.base",
+      "text": "Pooled blind-spot rescue 13/39 (33.3%)",
+      "value": "13/39",
+      "ok": true,
+      "issues": []
+    },
+    {
+      "id": "m2.rescue.shipped",
+      "text": "-> 26/39 (66.7%)",
+      "value": "26/39",
+      "ok": true,
+      "issues": []
+    },
+    {
+      "id": "m2.stratum.homdel",
+      "text": "Exploratory: on 5 strictly homdel-gated trials rescue 1/15 -> 14/15",
+      "value": "14/15",
+      "ok": true,
+      "issues": []
+    },
+    {
+      "id": "m1.trialgpt",
+      "text": "100%-Judged Closed-Corpus TrialGPT 9-Cancer Benchmark: P@10 0.6444",
+      "value": "0.6444",
+      "ok": true,
+      "issues": [],
+      "alsoMatches": [
+        "pillar2TrialPrecisionAt10.e1ClosedCorpusTrialGpt100PctJudged.arms.tg_critonly.mean_p10 (closed_judged_pool, exploratory)",
+        "pillar2TrialPrecisionAt10.e1ClosedCorpusTrialGpt100PctJudged.arms.tg_critonly.mean_cp10 (closed_judged_pool, exploratory)",
+        "pillar2TrialPrecisionAt10.e1ClosedCorpusTrialGpt100PctJudged.arms.tg_critonly.jprec (closed_judged_pool, exploratory)"
+      ]
+    },
+    {
+      "id": "m1.ct23.cp10",
+      "text": "Held-Out TREC CT 2023: condensed cP@10' 0.6400 -> 0.7200",
+      "value": "0.72",
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "from the variant shipped after unblinding, not the preregistered arm"
+      ],
+      "alsoMatches": [
+        "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s1_v3_plus_s2_v3_fused.cP10 (live_index, preregistered)"
+      ]
+    },
+    {
+      "id": "m1.ct23.raw",
+      "text": "matching raw P@10 0.3600 (58% unjudged by NIST)",
+      "value": "0.36",
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "from the variant shipped after unblinding, not the preregistered arm"
+      ],
+      "alsoMatches": [
+        "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.baseline_6b249fe2_s2_v2_filter.rawP10 (live_index, preregistered)",
+        "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s2_v3_on_step1b_filter.rawP10 (live_index, preregistered)",
+        "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s2_v3_on_step1b_gemini_helium.s1b_v3_filter.mean_p10 (live_index, preregistered)",
+        "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s2_v3_on_step1b_gemini_helium.s1b_v3_tier.mean_p10 (live_index, preregistered)"
+      ]
+    },
+    {
+      "id": "m1.ct21.jprec",
+      "text": "On live-index CT 2021-22, jPrec rose to 0.7949",
+      "value": "0.7949",
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "from the variant shipped after unblinding, not the preregistered arm"
+      ]
+    },
+    {
+      "id": "m1.guard",
+      "text": "294/294 (100.0%) reflex recovery",
+      "value": "294/294",
+      "ok": true,
+      "issues": []
+    }
+  ]
+}

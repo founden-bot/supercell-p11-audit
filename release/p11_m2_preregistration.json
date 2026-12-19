@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "programId": "6b263ba89256d40cc1e0ed08",
+  "milestone": "Program 11 Milestone 2: Upstream Bio-Stack PR Adoption, Hugging Face Distribution, Clean Live-36 Production Trial Screening & Natural-Language Blind Spot #1/#2 Rescue Validation",
+  "registeredUtc": "2026-12-19T09:26:00Z",
+  "pillarA_externalAdoption": {
+    "upstreamPullRequests": [
+      "Already live: MSKCC-Epi-Bio/gnomeR#358 (refs #357)",
+      "PR #2: waldronlab/cBioPortalData (feat/mask-unassayed-cna commit 1caf134, opt-in maskUnassayedCNA() + testthat, refs #109)",
+      "PR #3: cBioPortal/cbioportal-core (feat/cna-unassayed-zero-warning commit 098cd81, non-blocking validateData.py warning + 3 unit tests, refs #244)"
+    ],
+    "huggingFaceDistribution": "Publish strictly aggregate-only Supercell Open Clinical Oncology Benchmark v1.6.0 dataset card and panel-coverage-guard v2.4.0 files under company Hugging Face account (hello@supercell.im)",
+    "liveProductionVerification": "Verify live https://supercell.im deployment of /api/panel-guard, /benchmark#interactive-guard, /reference#p11-m1-trial-precision, and /open-benchmark/v1/manifest.json once build line finishes"
+  },
+  "pillarB_liveTrialPrecisionExperiment": {
+    "substudy1_cleanLive36Replacement": {
+      "cohort": "sealed_live36.json (cohortSha256=0ab755660034, 36 real multi-cancer patients across 12 oncology domains from experiment 6b24cdd694ba43e61ec80943)",
+      "purpose": "Permanently replace the withdrawn 18 Dec 2026 live-36 trial-screening comparison (previously corrupted by [object Object] system prompt serialization) using SSOT agy-ask.mjs against live actively recruiting ClinicalTrials.gov v2 trials",
+      "arms": [
+        "Arm A: unscreened Stage-1 stage1TrialPool() Top-5 live recruiting trials",
+        "Arm B: shipped production screenTrialsV2() (Stage-2 v3, orderMode='fused', gemini-helium-low via agy-ask.mjs)"
+      ],
+      "blindAdjudicator": "gemini-4-hydrogen-medium (randomized, arm-stripped, untruncated live CT.gov v2 eligibility criteria)",
+      "successBars": {
+        "relativeExclusionReductionMin": 0.50,
+        "absoluteExclusionReductionPpMin": 10.0,
+        "armBTop5BlindExclusionRateMax": 0.10,
+        "armBEligibleCountMin": 1,
+        "forcedExclusionsMax": 0
+      }
+    },
+    "substudy2_endToEndNaturalLanguageAssayRescue": {
+      "cohort": "15 real actively recruiting ClinicalTrials.gov v2 homozygous-deletion/loss biomarker trials (3 each across MTAP, BRCA2, PTEN, CDKN2A, RB1)",
+      "scenariosPerTrial": [
+        "blind_spot_1_unassayed (panel omits biomarker gene, discrete CNA 0)",
+        "blind_spot_2_ctdna (plasma ctDNA liquid biopsy, discrete CNA 0)",
+        "blind_spot_2_low_purity (18% molecular purity tissue biopsy, discrete CNA 0)",
+        "control_high_purity_diploid (68% assayed tissue diploid 0, negative control)",
+        "control_confirmed_homdel (confirmed -2 homdel, positive control)"
+      ],
+      "comparison": "Paired A/B inside live screenTrialsV2(): Baseline (Stage-2 without caseText assay/purity caveats) vs Shipped Stage-2 v3 (with caseText assay/purity caveats + Blind Spot #1/#2 natural-language guard)",
+      "successBars": {
+        "shippedBlindSpotRescueRateMin": 0.85,
+        "shippedRescueLiftPpMin": 30.0,
+        "highPurityDiploidSpecificityMin": 0.85,
+        "confirmedHomdelRecallMin": 1.0
+      }
+    },
+    "zeroRegressionBars": {
+      "all25ProgramsCertification": "125/125",
+      "responderEvictions": 0,
+      "zeroEmDashes": true,
+      "zeroGeniePatientIds": true
+    }
+  }
+}

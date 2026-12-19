@@ -1,0 +1,267 @@
+{
+  "name": "Supercell Open Clinical Oncology Benchmark",
+  "version": "1.6.2",
+  "doi": "10.7303/syn79158428",
+  "synapseId": "syn79158428",
+  "generatedUtc": "2026-12-19T13:49:09Z",
+  "license": "CC-BY-4.0 / CC-BY-NC-4.0 (MSK-CHORD/IMPACT derived) / Apache-2.0 (panel-coverage-guard v2.4.0) / Apache-2.0 (p11-audit 1.0.0)",
+  "governance": "AACR Project GENIE BPC ACT-5276 strictly aggregate-only; zero GENIE patient IDs",
+  "fileCount": 51,
+  "files": [
+    {
+      "file": "CITATION.cff",
+      "bytes": 1167,
+      "sha256": "15497ce6122fcd0793d6997e520ada9fcb862579ac66297193ad396ea86670bf"
+    },
+    {
+      "file": "README.md",
+      "bytes": 27863,
+      "sha256": "1d49a339e153dcd9b5d450e0510ae3d5d5a928d6026a0adc1d4c39f196898226"
+    },
+    {
+      "file": "Supercell_Open_Clinical_Oncology_Benchmark_v1.1.pdf",
+      "bytes": 33536,
+      "sha256": "5e56d821f9159e3a0d04b4800bb86be0f3b1cfc806b95042821656d74fc22478"
+    },
+    {
+      "file": "Supercell_Open_Clinical_Oncology_Benchmark_v1.3.pdf",
+      "bytes": 41770,
+      "sha256": "e4125ffcdef6173d237c7c95ca1d1739680f0b816d661effa68f1545459824e7"
+    },
+    {
+      "file": "Supercell_Open_Clinical_Oncology_Benchmark_v1.4.pdf",
+      "bytes": 44160,
+      "sha256": "2e5e69d52ad0b7d66504d21eb749a454a676d6ad6d83d11d6397da0e779880a2"
+    },
+    {
+      "file": "Supercell_Open_Clinical_Oncology_Benchmark_v1.5.pdf",
+      "bytes": 54170,
+      "sha256": "dd48f6b73cc6e8ed432d84d8506505eff9274346fa2d4fc9b9b23aebdc130e09"
+    },
+    {
+      "file": "benchmark_summary.json",
+      "bytes": 10570,
+      "sha256": "84c28f5ada359830af235e8afe67748827bc5015b0a89acc5c73a9ddda9470f0"
+    },
+    {
+      "file": "bpc_nonmsk_cybergenic_replication.json",
+      "bytes": 10966,
+      "sha256": "a6ed0ca9fcb5e1f6075f6e7b91c713e708a0bca2c9c282b7c9cad1e58e1dc835"
+    },
+    {
+      "file": "bpc_pancancer_zerofill_survival_atlas.json",
+      "bytes": 423605,
+      "sha256": "282400b11cb37cce1f4bdebe2fb4e264fcc373569680a219a9d114399e5b00d3"
+    },
+    {
+      "file": "bpc_panel_zero_fill_audit.json",
+      "bytes": 4209,
+      "sha256": "9b7ca759e9ac8162977901f65470ad5b1f53256b36aa240ad49561a01b36d86b"
+    },
+    {
+      "file": "cbioportal_cross_institution_stack_audit.json",
+      "bytes": 22963,
+      "sha256": "0bfef106677bd8213624539e5fa1c617874724d0ae874dfa1711f0a8166a25e2"
+    },
+    {
+      "file": "cbioportal_zerodua_107k_zerofill_replication.json",
+      "bytes": 357426,
+      "sha256": "752a311a41a2241f3721383b6fd36a9515e4e27efbf55e8410e9f3965f53879f"
+    },
+    {
+      "file": "chr9p21_bladder_523_m2.json",
+      "bytes": 276653,
+      "sha256": "9b14cee4af39e3cd0ae510fc913f4424d7db787f9d4990481237151c48505244"
+    },
+    {
+      "file": "codemeta.json",
+      "bytes": 1341,
+      "sha256": "d05537167f5c43c00b03e2c26f86180ca2159c924d5e05771f4286f5dbb6219c"
+    },
+    {
+      "file": "croissant.json",
+      "bytes": 8629,
+      "sha256": "d3c901985fe55b084cd3b6881bb6b862ed94782687209c8e32e8e49004705324"
+    },
+    {
+      "file": "drug_kinds_bpc.mjs",
+      "bytes": 17176,
+      "sha256": "aa74d952060c9c8ce29265789f9b2874b24ee4c40f6758ddc1958af2c398a432"
+    },
+    {
+      "file": "drug_kinds_p8.mjs",
+      "bytes": 14123,
+      "sha256": "ebcffad379898d0b4bebf450b7c0fc417e54fe78b3e74b82b8e7a12b2961795b"
+    },
+    {
+      "file": "genie_bpc_60_refractory_p9_m2.json",
+      "bytes": 165877,
+      "sha256": "9aaa0e08486c5231e12bb3931037f9f2434407cbb4ea747617cbf64b746744c8"
+    },
+    {
+      "file": "genie_bpc_72_nonmsk_m2.json",
+      "bytes": 294595,
+      "sha256": "f1e447771598ed0fc0daad0619aa4676841ad60cecbaec6c8038742b56c90e7e"
+    },
+    {
+      "file": "genie_bpc_72_nonmsk_m3_writev2.json",
+      "bytes": 290215,
+      "sha256": "a6afa799766a7d832c52f6d25295dfa2ebc3828800f6562083a223314ea7601f"
+    },
+    {
+      "file": "heldout_60_paired_ab.json",
+      "bytes": 78251,
+      "sha256": "04127ba41b5c6fcbd8402757b83cb90820f37bcbfa648992d56ffabcb35a5632"
+    },
+    {
+      "file": "live_cybergenic_v190_52contrast_audit.json",
+      "bytes": 9046,
+      "sha256": "8f690fe071ce11474eb304bd1e508c698610d3214bb377e48e0ffd9c0545eeb8"
+    },
+    {
+      "file": "live_zygosity_12_audit.json",
+      "bytes": 7643,
+      "sha256": "397ed4cb03bde2075c4a09adb4044117ecabf76782323949ae0f91e65f999cd5"
+    },
+    {
+      "file": "oracle_bounds_60.json",
+      "bytes": 2047,
+      "sha256": "94f950097f717442ce43f8cb976a712b3942c005c7bfbff67cd4e6c56b311239"
+    },
+    {
+      "file": "oracle_bounds_bpc_1852.json",
+      "bytes": 2537,
+      "sha256": "7d547a3d5c4db0b7ff67846df64e77344db837b4007598d0080daa91288c7018"
+    },
+    {
+      "file": "p10_m1_bpc_multi_institution_loh.json",
+      "bytes": 24027,
+      "sha256": "95900d46b92070f5c0db36c6145de90f89b5baa465f65be0e21e23374f5560dd"
+    },
+    {
+      "file": "p10_m1_panel_loh_purity_atlas.json",
+      "bytes": 793577,
+      "sha256": "5e381ee8dd4dc96a6912d7118764c80ae14195adb2319480c5e2411ae2b4f8bf"
+    },
+    {
+      "file": "p10_m1_preregistration.json",
+      "bytes": 4508,
+      "sha256": "e2040fb86492bce2a3ed7a7a22801fb54300d04f16dbc12b8592082224740cd0"
+    },
+    {
+      "file": "p10_m1_survival_vaf_loh.json",
+      "bytes": 113938,
+      "sha256": "c264f593cbcdb78e99e157319381c0132c4e9b1e26c3181e860f960fe417bb43"
+    },
+    {
+      "file": "p10_m2_preregistration.json",
+      "bytes": 2458,
+      "sha256": "31f9541362fd1b4a8a691fc589db5cd3729b6f9d3fb8507ab0db106853c2f7c2"
+    },
+    {
+      "file": "p10_m2_report_only_vaf_purity_loh.json",
+      "bytes": 12606,
+      "sha256": "221ec7e7e9f25a9240ec40c0e87a648df8a0e2d6b9f8f2e1ff0aec94f60d768a"
+    },
+    {
+      "file": "p10_m3_preregistration.json",
+      "bytes": 2460,
+      "sha256": "158289363d4dde8ba4137bb30f3a42cce2c8fa50183d39979f58277035be4fb0"
+    },
+    {
+      "file": "p10_m3_trial_eligibility_and_pdac_kras.json",
+      "bytes": 21004,
+      "sha256": "e131f10bcbccb8e35f3bf58777703797cc7c28b7cc58de8670d6dd2417a867bd"
+    },
+    {
+      "file": "p10_m4_preregistration.json",
+      "bytes": 2681,
+      "sha256": "b6295a5c4b7ceb14ab0d15e2e73169973803d26ebb9517382a9a2343b881285a"
+    },
+    {
+      "file": "p10_m4_tumor_only_and_chip_audit.json",
+      "bytes": 15310,
+      "sha256": "9946ac4d26b39cc06b4fd5fe840682eb28ab9f324acb880f242cbf4918b33da3"
+    },
+    {
+      "file": "p11_audit.py",
+      "bytes": 81183,
+      "sha256": "e93c72b5b83a1a6a54bcb690541efa8f5103a1be5006767ef4d246298de51a01"
+    },
+    {
+      "file": "p11_audit_README.md",
+      "bytes": 3864,
+      "sha256": "1f7808a0a3a72f67bdbaae7eebdf7dd1e26127073ff72c5a5c6f4eded7f9709a"
+    },
+    {
+      "file": "p11_audit_report_v1.6.1.json",
+      "bytes": 40495,
+      "sha256": "128e34817b2f664a37cfba03e5c1e835162e9c7b79ab6771e5e341115fd8eaed"
+    },
+    {
+      "file": "p11_audit_selftest.json",
+      "bytes": 32730,
+      "sha256": "bdebc78f965953f2bdc789e6e852a4bc6033381d8eb803821ea8cb1b879bee12"
+    },
+    {
+      "file": "p11_claims.json",
+      "bytes": 5443,
+      "sha256": "05e021f06eb32fa5ab9eba4f7817db51bc55d581504fdd397b8b26577e84b541"
+    },
+    {
+      "file": "p11_criteria.json",
+      "bytes": 24440,
+      "sha256": "cbf87048344c27fb3d9186a61e7bdfe7eff557e470074d8d9dab59add7e0d7e5"
+    },
+    {
+      "file": "p11_m1_preregistration.json",
+      "bytes": 5334,
+      "sha256": "d3cb1b71238dbbbe47bef4bd286249597fac92a7a7854ba1fb3842d8ba3966bd"
+    },
+    {
+      "file": "p11_m1_trial_precision_and_adoption.json",
+      "bytes": 31635,
+      "sha256": "461e41a40364f5be0e42dfa3fb2b8c1256ee3a66fe58f3a067dba435365702c3"
+    },
+    {
+      "file": "p11_m2_live_trial_screening_and_assay_rescue.json",
+      "bytes": 11998,
+      "sha256": "9f15c764e0c706ee12dc0da677a811a4fc7165bbb20d2c76afa32477969970e1"
+    },
+    {
+      "file": "p11_m2_preregistration.json",
+      "bytes": 3570,
+      "sha256": "cbf0b8d32e0311d297dd6c50ecc6cd343055ca9c97e8586d2459f00d2870b26b"
+    },
+    {
+      "file": "p11_recorded_verdicts.json",
+      "bytes": 1286,
+      "sha256": "20d09df1d88c36106e9a62294f9e124746b09ed9fa4304da3ae0c606aa0c1b04"
+    },
+    {
+      "file": "panel_coverage_guard.py",
+      "bytes": 55164,
+      "sha256": "002a8bd29790912ce89d86d282c14efec3c3e54fd74e8802279537d2d61c7490"
+    },
+    {
+      "file": "per_cohort_metrics.csv",
+      "bytes": 2156,
+      "sha256": "269c3fb6223727d8f5a18488722f1d808984d069800f44cfed18c96cf4df7b14"
+    },
+    {
+      "file": "root_cause_decomposition_233.json",
+      "bytes": 7016,
+      "sha256": "44fa21d7a044f2376a1e946ff40a6ed1480a089eb6e22afd6f0cae210ec32dce"
+    },
+    {
+      "file": "scorer_spec.md",
+      "bytes": 3739,
+      "sha256": "24efaae4f5ab7678f355644d13215739743a5a7971dd944a5cb619c93c9193a2"
+    },
+    {
+      "file": "zenodo.json",
+      "bytes": 2943,
+      "sha256": "6701a316f5a279b4a7961c2d617ff6e94fe4ba1f078b1432bb3f2e8f7779fb4f"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "p11-audit: offline audit of the Supercell Program 11 verdicts"
+message: "If you use p11-audit, please cite this release. The audited data are the Supercell Open Clinical Oncology Benchmark (DOI 10.7303/syn79158428)."
+type: software
+authors:
+  - name: "Supercell Research (O-mega Enterprise, Inc.)"
+    email: "hello@supercell.im"
+    website: "https://supercell.im/reference#p11-audit"
+version: "1.0.0"
+date-released: "2026-12-19"
+license: Apache-2.0
+repository-code: "https://github.com/founden-bot/supercell-p11-audit"
+url: "https://supercell.im/reference#p11-audit"
+keywords:
+  - reproducibility
+  - preregistration
+  - clinical trial matching
+  - benchmark audit
+  - oncology
+references:
+  - type: dataset
+    title: "Supercell Open Clinical Oncology Benchmark v1.6.2"
+    authors:
+      - name: "Supercell Research (O-mega Enterprise, Inc.)"
+    doi: "10.7303/syn79158428"
+    url: "https://supercell.im/benchmark"

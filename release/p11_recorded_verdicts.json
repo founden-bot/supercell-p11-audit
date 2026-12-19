@@ -1,0 +1,26 @@
+{
+  "schema": "p11-audit-recorded/1.0",
+  "about": "Verdicts Supercell recorded for each Program 11 milestone, in order. p11_audit.py compares its recomputed verdict with the latest record and lists earlier records that it does not reproduce.",
+  "M1": [
+    {
+      "at": "2026-12-19T09:21:00Z",
+      "verdict": "inconclusive",
+      "source": "experiment:6b263baa9256d40cc1e0ed0d and https://supercell.im/reference#p11-m1-trial-precision (v1.6.1)",
+      "basis": "Raw live-index P@10 bars missed, attributed to the 58% unjudged share of the 2026 index."
+    },
+    {
+      "at": "2026-12-19T13:50:00Z",
+      "verdict": "refuted",
+      "source": "experiment:6b263baa9256d40cc1e0ed0d, corrected after p11-audit 1.0.0 (experiment:6b2685fb7cc50c0ffc34206e)",
+      "basis": "Second upstream PR never opened; preregistered arm missed the CT 2023 blind-exclusion and CT 2021-22 judged-precision bars; CT 2021-22 condensed P@10 0.5963 < 0.60 on every arm. None depends on unjudged trials."
+    }
+  ],
+  "M2": [
+    {
+      "at": "2026-12-19T13:26:00Z",
+      "verdict": "refuted",
+      "source": "experiment:6b264d984b09a66714a1d55e (director check of v1.6.1)",
+      "basis": "Joint prediction failed: forced exclusions, rescue, specificity, recall, PRs and Hugging Face."
+    }
+  ]
+}

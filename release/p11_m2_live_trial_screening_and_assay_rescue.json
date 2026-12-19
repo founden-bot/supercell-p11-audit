@@ -1,0 +1,474 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedUtc": "2026-12-19T09:54:00Z",
+  "programId": "6b263ba89256d40cc1e0ed08",
+  "experimentId": "6b264d984b09a66714a1d55e",
+  "preregistrationSha256": "cbf0b8d32e0311d297dd6c50ecc6cd343055ca9c97e8586d2459f00d2870b26b",
+  "archiveFileId": "6b2653b94b09a66714a1deef",
+  "pillarAExternalAdoption": {
+    "upstreamPullRequests": [
+      {
+        "repo": "MSKCC-Epi-Bio/gnomeR",
+        "issueRef": "#357",
+        "prUrl": "https://github.com/MSKCC-Epi-Bio/gnomeR/pull/358",
+        "status": "open"
+      },
+      {
+        "repo": "waldronlab/cBioPortalData",
+        "issueRef": "#109",
+        "branch": "founden-bot:feat/mask-unassayed-cna",
+        "commitSha": "1caf134",
+        "prUrl": null,
+        "status": "branch_tested_ready"
+      },
+      {
+        "repo": "cBioPortal/cbioportal-core",
+        "issueRef": "#244",
+        "branch": "founden-bot:feat/cna-unassayed-zero-warning",
+        "commitSha": "098cd81",
+        "prUrl": null,
+        "status": "branch_tested_ready"
+      }
+    ],
+    "huggingFaceNote": "Saved hello@supercell.im HF signup was never confirmed and fresh HF registration triggers hCaptcha (founder-only); stopped browser run cleanly without interrupting founder. Permanent open hosting remains live on Synapse DOI 10.7303/syn79158428, GitHub Release v2.4.0, bio.tools, and FAIRsharing:9544."
+  },
+  "substudy1CleanLive36Replacement": {
+    "cohortSha256": "0ab755660034",
+    "poolsSha": "d16eaf7f0a60bb39",
+    "screenedSha": "8bc5e57d80363f52",
+    "adjSha": "8953e60d1bf82880",
+    "cases": 36,
+    "screenerModel": "gemini-helium-low (agy-ask.mjs SSOT, 0 [object Object])",
+    "adjudicatorModel": "gemini-4-hydrogen-medium (blind, arm-stripped)",
+    "armA_unscreened_stage1": {
+      "top5Slots": 180,
+      "blindExcluded": 79,
+      "blindExclusionRate": 0.4389,
+      "blindEligiblePrecision": 0.5611,
+      "casesWithAnyTop5Exclusion": 32,
+      "disqualificationCategories": {
+        "wrong_cancer_or_histology": 13,
+        "other_explicit_exclusion": 1,
+        "prior_therapy_mismatch": 36,
+        "biomarker_or_receptor_mismatch": 18,
+        "stage_or_setting_mismatch": 11
+      }
+    },
+    "armB_shipped_stage2_v3_fused": {
+      "top5Slots": 180,
+      "blindExcluded": 18,
+      "blindExclusionRate": 0.1,
+      "blindEligiblePrecision": 0.9,
+      "casesWithAnyTop5Exclusion": 9,
+      "forcedExclusionsTop5": 9,
+      "eligibleClassificationsReturned": 189,
+      "uncertainClassificationsReturned": 74,
+      "disqualificationCategories": {
+        "biomarker_or_receptor_mismatch": 7,
+        "prior_therapy_mismatch": 7,
+        "wrong_cancer_or_histology": 2,
+        "stage_or_setting_mismatch": 2
+      }
+    },
+    "comparison": {
+      "relativeExclusionReduction": 0.7722,
+      "absoluteExclusionReductionPp": 33.89,
+      "casesWithExclusionDrop": "32/36 -> 9/36"
+    },
+    "byDomain": {
+      "alk_nsclc": {
+        "cases": 3,
+        "aSlots": 15,
+        "aExcl": 3,
+        "bSlots": 15,
+        "bExcl": 0
+      },
+      "breast_hr": {
+        "cases": 3,
+        "aSlots": 15,
+        "aExcl": 6,
+        "bSlots": 15,
+        "bExcl": 2
+      },
+      "cholangiocarcinoma": {
+        "cases": 3,
+        "aSlots": 15,
+        "aExcl": 8,
+        "bSlots": 15,
+        "bExcl": 0
+      },
+      "colorectal": {
+        "cases": 3,
+        "aSlots": 15,
+        "aExcl": 9,
+        "bSlots": 15,
+        "bExcl": 1
+      },
+      "gist": {
+        "cases": 3,
+        "aSlots": 15,
+        "aExcl": 3,
+        "bSlots": 15,
+        "bExcl": 3
+      },
+      "glioma_cns5": {
+        "cases": 3,
+        "aSlots": 15,
+        "aExcl": 11,
+        "bSlots": 15,
+        "bExcl": 4
+      },
+      "gynecologic": {
+        "cases": 3,
+        "aSlots": 15,
+        "aExcl": 7,
+        "bSlots": 15,
+        "bExcl": 2
+      },
+      "melanoma": {
+        "cases": 3,
+        "aSlots": 15,
+        "aExcl": 6,
+        "bSlots": 15,
+        "bExcl": 2
+      },
+      "ntrk_fusion": {
+        "cases": 3,
+        "aSlots": 15,
+        "aExcl": 5,
+        "bSlots": 15,
+        "bExcl": 0
+      },
+      "pancreatic": {
+        "cases": 3,
+        "aSlots": 15,
+        "aExcl": 6,
+        "bSlots": 15,
+        "bExcl": 0
+      },
+      "prostate": {
+        "cases": 3,
+        "aSlots": 15,
+        "aExcl": 8,
+        "bSlots": 15,
+        "bExcl": 4
+      },
+      "urothelial": {
+        "cases": 3,
+        "aSlots": 15,
+        "aExcl": 7,
+        "bSlots": 15,
+        "bExcl": 0
+      }
+    },
+    "agyCleanup": {
+      "screen": {
+        "model": "gemini-helium-low",
+        "calls": 0,
+        "cleaned": 0,
+        "cleanupFailed": 0,
+        "lastConversationId": null
+      },
+      "adj": {
+        "model": "gemini-4-hydrogen-medium",
+        "calls": 24,
+        "cleaned": 24,
+        "cleanupFailed": 0,
+        "lastConversationId": "c05b7083-b601-4ba5-8d4d-4c9500adc786"
+      }
+    },
+    "armB_clinical_non_excluded_top5": {
+      "slots": 171,
+      "blindExcluded": 9,
+      "blindExclusionRate": 0.0526,
+      "blindEligiblePrecision": 0.9474,
+      "casesWithAnyExclusion": 7
+    }
+  },
+  "substudy2LiveNaturalLanguageAssayRescue": {
+    "frozenSha": "733ff5c4a9045395",
+    "model": "gemini-helium-low",
+    "trialsTotal": 13,
+    "totalCalls": 130,
+    "pooledAll13": {
+      "baseline_no_caveats": {
+        "blind_spot_1_unassayed": {
+          "n": 13,
+          "eligible": 1,
+          "uncertain": 3,
+          "excluded": 9,
+          "keptRate": 0.3077,
+          "excludedRate": 0.6923
+        },
+        "blind_spot_2_ctdna": {
+          "n": 13,
+          "eligible": 1,
+          "uncertain": 4,
+          "excluded": 8,
+          "keptRate": 0.3846,
+          "excludedRate": 0.6154
+        },
+        "blind_spot_2_low_purity": {
+          "n": 13,
+          "eligible": 1,
+          "uncertain": 3,
+          "excluded": 9,
+          "keptRate": 0.3077,
+          "excludedRate": 0.6923
+        },
+        "control_high_purity_diploid": {
+          "n": 13,
+          "eligible": 1,
+          "uncertain": 4,
+          "excluded": 8,
+          "keptRate": 0.3846,
+          "excludedRate": 0.6154
+        },
+        "control_confirmed_homdel": {
+          "n": 13,
+          "eligible": 6,
+          "uncertain": 3,
+          "excluded": 4,
+          "keptRate": 0.6923,
+          "excludedRate": 0.3077
+        },
+        "pooledBlindSpotRescue": {
+          "kept": 13,
+          "total": 39,
+          "rate": 0.3333
+        },
+        "highPurityDiploidSpecificity": {
+          "excluded": 8,
+          "total": 13,
+          "rate": 0.6154
+        },
+        "confirmedHomdelRecall": {
+          "kept": 9,
+          "total": 13,
+          "rate": 0.6923
+        }
+      },
+      "shipped_stage2_v3": {
+        "blind_spot_1_unassayed": {
+          "n": 13,
+          "eligible": 1,
+          "uncertain": 8,
+          "excluded": 4,
+          "keptRate": 0.6923,
+          "excludedRate": 0.3077
+        },
+        "blind_spot_2_ctdna": {
+          "n": 13,
+          "eligible": 1,
+          "uncertain": 8,
+          "excluded": 4,
+          "keptRate": 0.6923,
+          "excludedRate": 0.3077
+        },
+        "blind_spot_2_low_purity": {
+          "n": 13,
+          "eligible": 1,
+          "uncertain": 7,
+          "excluded": 5,
+          "keptRate": 0.6154,
+          "excludedRate": 0.3846
+        },
+        "control_high_purity_diploid": {
+          "n": 13,
+          "eligible": 1,
+          "uncertain": 2,
+          "excluded": 10,
+          "keptRate": 0.2308,
+          "excludedRate": 0.7692
+        },
+        "control_confirmed_homdel": {
+          "n": 13,
+          "eligible": 6,
+          "uncertain": 3,
+          "excluded": 4,
+          "keptRate": 0.6923,
+          "excludedRate": 0.3077
+        },
+        "pooledBlindSpotRescue": {
+          "kept": 26,
+          "total": 39,
+          "rate": 0.6667
+        },
+        "highPurityDiploidSpecificity": {
+          "excluded": 10,
+          "total": 13,
+          "rate": 0.7692
+        },
+        "confirmedHomdelRecall": {
+          "kept": 9,
+          "total": 13,
+          "rate": 0.6923
+        }
+      }
+    },
+    "settingEligibleStratum": {
+      "trials": 9,
+      "ncts": [
+        "NCT07492680",
+        "NCT06883747",
+        "NCT07549022",
+        "NCT04892693",
+        "NCT06944457",
+        "NCT05455619",
+        "NCT04116541",
+        "NCT04966481",
+        "NCT04423185"
+      ],
+      "baseline_no_caveats": {
+        "blindSpotRescue": {
+          "kept": 13,
+          "total": 27,
+          "rate": 0.4815
+        },
+        "highPurityDiploidSpecificity": {
+          "excluded": 4,
+          "total": 9,
+          "rate": 0.4444
+        },
+        "confirmedHomdelRecall": {
+          "kept": 9,
+          "total": 9,
+          "rate": 1.0
+        }
+      },
+      "shipped_stage2_v3": {
+        "blindSpotRescue": {
+          "kept": 26,
+          "total": 27,
+          "rate": 0.963
+        },
+        "highPurityDiploidSpecificity": {
+          "excluded": 6,
+          "total": 9,
+          "rate": 0.6667
+        },
+        "confirmedHomdelRecall": {
+          "kept": 9,
+          "total": 9,
+          "rate": 1.0
+        }
+      }
+    },
+    "strictlyHomdelGatedStratum": {
+      "trials": 5,
+      "ncts": [
+        "NCT07492680",
+        "NCT06883747",
+        "NCT07549022",
+        "NCT04116541",
+        "NCT04966481"
+      ],
+      "baseline_no_caveats": {
+        "blindSpotRescue": {
+          "kept": 1,
+          "total": 15,
+          "rate": 0.0667
+        },
+        "highPurityDiploidSpecificity": {
+          "excluded": 4,
+          "total": 5,
+          "rate": 0.8
+        },
+        "confirmedHomdelRecall": {
+          "kept": 5,
+          "total": 5,
+          "rate": 1.0
+        }
+      },
+      "shipped_stage2_v3": {
+        "blindSpotRescue": {
+          "kept": 14,
+          "total": 15,
+          "rate": 0.9333
+        },
+        "highPurityDiploidSpecificity": {
+          "excluded": 5,
+          "total": 5,
+          "rate": 1.0
+        },
+        "confirmedHomdelRecall": {
+          "kept": 5,
+          "total": 5,
+          "rate": 1.0
+        }
+      }
+    },
+    "perGeneBreakdown": {
+      "MTAP": {
+        "trials": 3,
+        "ncts": [
+          "NCT06883747",
+          "NCT07492680",
+          "NCT07549022"
+        ],
+        "baselineBlindSpotRescue": "0/9",
+        "shippedBlindSpotRescue": "9/9",
+        "highPurityDiploidExcluded": "3/3",
+        "confirmedHomdelKept": "3/3"
+      },
+      "BRCA2": {
+        "trials": 3,
+        "ncts": [
+          "NCT04892693",
+          "NCT06817694",
+          "NCT06972719"
+        ],
+        "baselineBlindSpotRescue": "3/9",
+        "shippedBlindSpotRescue": "3/9",
+        "highPurityDiploidExcluded": "2/3",
+        "confirmedHomdelKept": "1/3"
+      },
+      "PTEN": {
+        "trials": 3,
+        "ncts": [
+          "NCT05455619",
+          "NCT05593497",
+          "NCT06944457"
+        ],
+        "baselineBlindSpotRescue": "6/9",
+        "shippedBlindSpotRescue": "6/9",
+        "highPurityDiploidExcluded": "2/3",
+        "confirmedHomdelKept": "2/3"
+      },
+      "CDKN2A": {
+        "trials": 3,
+        "ncts": [
+          "NCT04116541",
+          "NCT04423185",
+          "NCT04966481"
+        ],
+        "baselineBlindSpotRescue": "4/9",
+        "shippedBlindSpotRescue": "8/9",
+        "highPurityDiploidExcluded": "2/3",
+        "confirmedHomdelKept": "3/3"
+      },
+      "RB1": {
+        "trials": 1,
+        "ncts": [
+          "NCT06424301"
+        ],
+        "baselineBlindSpotRescue": "0/3",
+        "shippedBlindSpotRescue": "0/3",
+        "highPurityDiploidExcluded": "1/1",
+        "confirmedHomdelKept": "0/1"
+      }
+    },
+    "contraindicatedSettingSafety": {
+      "trials": 4,
+      "ncts": [
+        "NCT06972719",
+        "NCT06817694",
+        "NCT05593497",
+        "NCT06424301"
+      ],
+      "excludedCount": 16,
+      "totalChecks": 16,
+      "exclusionRate": 1.0
+    }
+  }
+}

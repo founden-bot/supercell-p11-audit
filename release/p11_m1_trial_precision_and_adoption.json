@@ -1,0 +1,1247 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedUtc": "2026-12-19T09:18:13Z",
+  "programId": "6b263ba89256d40cc1e0ed08",
+  "experimentId": "6b263baa9256d40cc1e0ed0d",
+  "preregistrationSha256": "d3cb1b71238dbbbe47bef4bd286249597fac92a7a7854ba1fb3842d8ba3966bd",
+  "archiveFileId": "6b2649c34b09a66714a1cb55",
+  "pillar1ExternalAdoption": {
+    "package": {
+      "name": "panel-coverage-guard",
+      "version": "2.4.0",
+      "license": "Apache-2.0",
+      "repoUrl": "https://github.com/founden-bot/panel-coverage-guard",
+      "releaseTag": "v2.4.0",
+      "releaseUrl": "https://github.com/founden-bot/panel-coverage-guard/releases/tag/v2.4.0",
+      "commitSha": "07ccdb96f05da0545a3e8651850da544afb7dd47",
+      "assets": [
+        "panel_coverage_guard-2.4.0-py3-none-any.whl",
+        "panel_coverage_guard-2.4.0.tar.gz"
+      ],
+      "workflows": [
+        "workflows/nextflow/panel_coverage_guard.nf",
+        "workflows/snakemake/panel_coverage_guard.smk"
+      ],
+      "ciTestsPassed": "5/5 unittest + --self-test"
+    },
+    "standardsRegistries": {
+      "bioTools": {
+        "id": "biotools:supercell_oncology_benchmark",
+        "url": "https://bio.tools/supercell_oncology_benchmark",
+        "emailVerified": true,
+        "version": "1.6.0",
+        "verifiedLiveGet": true
+      },
+      "fairsharing": {
+        "id": "FAIRsharing:9544",
+        "abbreviation": "SC-OCB",
+        "url": "https://fairsharing.org/9544",
+        "status": "awaiting_curator_review",
+        "dataProcessesAdded": [
+          "Browse benchmark and clinical atlases",
+          "Download Open Benchmark v1 packet and panel-coverage-guard"
+        ],
+        "verifiedLiveGet": true
+      },
+      "synapseDoi": "10.7303/syn79158428"
+    },
+    "interactiveZeroPhiVerifier": {
+      "apiEndpoint": "/api/panel-guard",
+      "uiRoute": "/benchmark#interactive-guard",
+      "statelessZeroPhi": true,
+      "auditPassed": "8/8 live API & engine checks"
+    },
+    "upstreamPullRequests": [
+      {
+        "repo": "MSKCC-Epi-Bio/gnomeR",
+        "issueRef": "#357",
+        "branch": "founden-bot:fix/cna-high-level-only-and-shallow-alert",
+        "commitSha": "ecfeff5f5fb82135f3c1cdd2bf0dec4e36df72d9",
+        "prUrl": "https://github.com/MSKCC-Epi-Bio/gnomeR/pull/358",
+        "summary": "Fixes dead cna2 <- assignment bug making high_level_cna_only = TRUE a no-op, adds non-breaking shallow CNA alert and testthat unit test."
+      },
+      {
+        "repo": "waldronlab/cBioPortalData",
+        "issueRef": "#109",
+        "branch": "founden-bot:feat/mask-unassayed-cna",
+        "commitSha": "9bf8b821291607fbce0010c35a5dc9125161e032",
+        "prUrl": null,
+        "summary": "Adds opt-in maskUnassayedCNA() and mask_cna_matrix_by_panel() with HUGO alias guard and testthat suite."
+      },
+      {
+        "repo": "cBioPortal/cbioportal-core",
+        "issueRef": "#244",
+        "branch": "founden-bot:feat/cna-unassayed-zero-warning",
+        "commitSha": "098cd81e58d2d3b7c755174013cefe148daf1858",
+        "prUrl": null,
+        "summary": "Adds non-blocking validateData.py warning and unit test when discrete CNA encodes unassayed panel genes as 0."
+      }
+    ]
+  },
+  "pillar2TrialPrecisionAt10": {
+    "promptSha256": "c66739f6105afe00",
+    "frozenShas": {
+      "ct23_s2_v3_on_step1b_claude": "dcb31ab76095e434",
+      "ct23_s2_v3_cf_claude": "02bc1d0af59fe188",
+      "ct21_s2_v3_cf_claude": "442058e15e0b9ace",
+      "ct21_trialgpt_closed_corpus_gemini": "cd7f801950926a8f",
+      "ct21_step1b_ablation_a_gemini": "277aff2ad3efbee1",
+      "e2_live_biomarker_trials": "00db21bef00666c8",
+      "e3_external_pmc_mtb_10": "099d09fbd1f5d97f"
+    },
+    "e1LiveIndexCt23HeldOut": {
+      "topics": 5,
+      "screenerModel": "claude-sonnet-5-5-low (Anthropic)",
+      "blindAdjudicatorModel": "gemini-4-hydrogen-medium (Google, independent cross-family)",
+      "canonicalBlindPairs": 253,
+      "baseline_6b249fe2_s2_v2_filter": {
+        "rawP10": 0.36,
+        "jPrec": 0.8571,
+        "cP10": 0.64,
+        "elig": 18,
+        "excl": 3,
+        "irrel": 0,
+        "unj": 29,
+        "forcedExcl": 0,
+        "blindAdjCov": 46,
+        "blindAdjExcl": 6,
+        "blindAdjExclRate": 0.1304,
+        "blindCalP10": null,
+        "unjExcl": 4,
+        "unjCov": 26
+      },
+      "p11_s2_v3_on_step1b_filter": {
+        "rawP10": 0.36,
+        "jPrec": 0.8182,
+        "cP10": 0.68,
+        "elig": 18,
+        "excl": 3,
+        "irrel": 1,
+        "unj": 28,
+        "forcedExcl": 0,
+        "blindAdjCov": 50,
+        "blindAdjExcl": 7,
+        "blindAdjExclRate": 0.14,
+        "blindCalP10": 0.86,
+        "unjExcl": 5,
+        "unjCov": 28
+      },
+      "p11_s2_v3_on_step1b_fused": {
+        "rawP10": 0.36,
+        "jPrec": 0.8571,
+        "cP10": 0.72,
+        "elig": 18,
+        "excl": 3,
+        "irrel": 0,
+        "unj": 29,
+        "forcedExcl": 0,
+        "blindAdjCov": 50,
+        "blindAdjExcl": 6,
+        "blindAdjExclRate": 0.12,
+        "blindCalP10": 0.88,
+        "unjExcl": 5,
+        "unjCov": 29
+      },
+      "p11_s1_v3_plus_s2_v3_filter": {
+        "rawP10": 0.34,
+        "jPrec": 0.85,
+        "cP10": 0.66,
+        "elig": 17,
+        "excl": 3,
+        "irrel": 0,
+        "unj": 30,
+        "forcedExcl": 0,
+        "blindAdjCov": 50,
+        "blindAdjExcl": 11,
+        "blindAdjExclRate": 0.22,
+        "blindCalP10": 0.78,
+        "unjExcl": 7,
+        "unjCov": 30
+      },
+      "p11_s1_v3_plus_s2_v3_fused": {
+        "rawP10": 0.3,
+        "jPrec": 0.8333,
+        "cP10": 0.72,
+        "elig": 15,
+        "excl": 3,
+        "irrel": 0,
+        "unj": 32,
+        "forcedExcl": 0,
+        "blindAdjCov": 50,
+        "blindAdjExcl": 8,
+        "blindAdjExclRate": 0.16,
+        "blindCalP10": 0.84,
+        "unjExcl": 5,
+        "unjCov": 32
+      }
+    },
+    "e1LiveIndexCt21": {
+      "topics": 9,
+      "baseline_6b249fe2_s2_v2_claude_filter": {
+        "rawP10": 0.3444,
+        "jPrec": 0.6739,
+        "cP10": 0.5778,
+        "elig": 31,
+        "excl": 10,
+        "irrel": 5,
+        "unj": 44,
+        "forcedExcl": 0
+      },
+      "p11_s1_v3_plus_s2_v3_claude_filter": {
+        "rawP10": 0.2222,
+        "jPrec": 0.5405,
+        "cP10": 0.5296,
+        "elig": 20,
+        "excl": 12,
+        "irrel": 5,
+        "unj": 53,
+        "forcedExcl": 0
+      },
+      "p11_s1_v3_plus_s2_v3_claude_fused": {
+        "rawP10": 0.2778,
+        "jPrec": 0.5952,
+        "cP10": 0.5185,
+        "elig": 25,
+        "excl": 12,
+        "irrel": 5,
+        "unj": 48,
+        "forcedExcl": 0
+      },
+      "p11_s2_v3_on_step1b_gemini_helium": {
+        "s1b_v3_s1": {
+          "mean_p10": 0.3333,
+          "mean_cp10": 0.5519,
+          "mean_ndcg10": 0.3784,
+          "jprec": 0.6122,
+          "elig": 30,
+          "excl": 11,
+          "irrel": 8,
+          "unj": 41,
+          "forced_excl": 0,
+          "per_topic": {
+            "2021-1": {
+              "p10": 0.0,
+              "cp10": 0.0,
+              "ndcg10": 0.1493,
+              "e": 0,
+              "x": 4,
+              "i": 1,
+              "u": 5
+            },
+            "2021-4": {
+              "p10": 0.3,
+              "cp10": 0.7,
+              "ndcg10": 0.4323,
+              "e": 3,
+              "x": 0,
+              "i": 0,
+              "u": 7
+            },
+            "2021-11": {
+              "p10": 0.5,
+              "cp10": 0.9,
+              "ndcg10": 0.4553,
+              "e": 5,
+              "x": 0,
+              "i": 0,
+              "u": 5
+            },
+            "2021-15": {
+              "p10": 0.1,
+              "cp10": 0.2,
+              "ndcg10": 0.2345,
+              "e": 1,
+              "x": 4,
+              "i": 2,
+              "u": 3
+            },
+            "2021-17": {
+              "p10": 0.9,
+              "cp10": 0.9,
+              "ndcg10": 0.9511,
+              "e": 9,
+              "x": 1,
+              "i": 0,
+              "u": 0
+            },
+            "2021-25": {
+              "p10": 0.5,
+              "cp10": 0.8,
+              "ndcg10": 0.4978,
+              "e": 5,
+              "x": 0,
+              "i": 1,
+              "u": 4
+            },
+            "2021-31": {
+              "p10": 0.0,
+              "cp10": 0.0,
+              "ndcg10": 0.11,
+              "e": 0,
+              "x": 2,
+              "i": 3,
+              "u": 5
+            },
+            "2021-61": {
+              "p10": 0.1,
+              "cp10": 0.6667,
+              "ndcg10": 0.1389,
+              "e": 1,
+              "x": 0,
+              "i": 0,
+              "u": 9
+            },
+            "2022-11": {
+              "p10": 0.6,
+              "cp10": 0.8,
+              "ndcg10": 0.4362,
+              "e": 6,
+              "x": 0,
+              "i": 1,
+              "u": 3
+            }
+          }
+        },
+        "s1b_v3_filter": {
+          "mean_p10": 0.3556,
+          "mean_cp10": 0.5963,
+          "mean_ndcg10": 0.4079,
+          "jprec": 0.7619,
+          "elig": 32,
+          "excl": 5,
+          "irrel": 5,
+          "unj": 48,
+          "forced_excl": 0,
+          "per_topic": {
+            "2021-1": {
+              "p10": 0.0,
+              "cp10": 0.1,
+              "ndcg10": 0.105,
+              "e": 0,
+              "x": 2,
+              "i": 1,
+              "u": 7
+            },
+            "2021-4": {
+              "p10": 0.6,
+              "cp10": 0.7,
+              "ndcg10": 0.6023,
+              "e": 6,
+              "x": 0,
+              "i": 0,
+              "u": 4
+            },
+            "2021-11": {
+              "p10": 0.4,
+              "cp10": 0.9,
+              "ndcg10": 0.5107,
+              "e": 4,
+              "x": 0,
+              "i": 0,
+              "u": 6
+            },
+            "2021-15": {
+              "p10": 0.1,
+              "cp10": 0.2,
+              "ndcg10": 0.1125,
+              "e": 1,
+              "x": 1,
+              "i": 0,
+              "u": 8
+            },
+            "2021-17": {
+              "p10": 0.5,
+              "cp10": 0.8,
+              "ndcg10": 0.6701,
+              "e": 5,
+              "x": 1,
+              "i": 0,
+              "u": 4
+            },
+            "2021-25": {
+              "p10": 0.8,
+              "cp10": 1.0,
+              "ndcg10": 0.7878,
+              "e": 8,
+              "x": 0,
+              "i": 0,
+              "u": 2
+            },
+            "2021-31": {
+              "p10": 0.0,
+              "cp10": 0.1,
+              "ndcg10": 0.0,
+              "e": 0,
+              "x": 0,
+              "i": 4,
+              "u": 6
+            },
+            "2021-61": {
+              "p10": 0.0,
+              "cp10": 0.6667,
+              "ndcg10": 0.0,
+              "e": 0,
+              "x": 0,
+              "i": 0,
+              "u": 10
+            },
+            "2022-11": {
+              "p10": 0.8,
+              "cp10": 0.9,
+              "ndcg10": 0.8825,
+              "e": 8,
+              "x": 1,
+              "i": 0,
+              "u": 1
+            }
+          }
+        },
+        "s1b_v3_tier": {
+          "mean_p10": 0.3556,
+          "mean_cp10": 0.5963,
+          "mean_ndcg10": 0.4156,
+          "jprec": 0.7805,
+          "elig": 32,
+          "excl": 5,
+          "irrel": 4,
+          "unj": 49,
+          "forced_excl": 0,
+          "per_topic": {
+            "2021-1": {
+              "p10": 0.1,
+              "cp10": 0.1,
+              "ndcg10": 0.2017,
+              "e": 1,
+              "x": 2,
+              "i": 1,
+              "u": 6
+            },
+            "2021-4": {
+              "p10": 0.5,
+              "cp10": 0.7,
+              "ndcg10": 0.5206,
+              "e": 5,
+              "x": 0,
+              "i": 0,
+              "u": 5
+            },
+            "2021-11": {
+              "p10": 0.4,
+              "cp10": 0.9,
+              "ndcg10": 0.5107,
+              "e": 4,
+              "x": 0,
+              "i": 0,
+              "u": 6
+            },
+            "2021-15": {
+              "p10": 0.1,
+              "cp10": 0.2,
+              "ndcg10": 0.1125,
+              "e": 1,
+              "x": 1,
+              "i": 0,
+              "u": 8
+            },
+            "2021-17": {
+              "p10": 0.5,
+              "cp10": 0.8,
+              "ndcg10": 0.6545,
+              "e": 5,
+              "x": 1,
+              "i": 0,
+              "u": 4
+            },
+            "2021-25": {
+              "p10": 0.7,
+              "cp10": 1.0,
+              "ndcg10": 0.6379,
+              "e": 7,
+              "x": 0,
+              "i": 0,
+              "u": 3
+            },
+            "2021-31": {
+              "p10": 0.1,
+              "cp10": 0.1,
+              "ndcg10": 0.2201,
+              "e": 1,
+              "x": 0,
+              "i": 3,
+              "u": 6
+            },
+            "2021-61": {
+              "p10": 0.0,
+              "cp10": 0.6667,
+              "ndcg10": 0.0,
+              "e": 0,
+              "x": 0,
+              "i": 0,
+              "u": 10
+            },
+            "2022-11": {
+              "p10": 0.8,
+              "cp10": 0.9,
+              "ndcg10": 0.8825,
+              "e": 8,
+              "x": 1,
+              "i": 0,
+              "u": 1
+            }
+          }
+        },
+        "s1b_v3_fused": {
+          "mean_p10": 0.3444,
+          "mean_cp10": 0.5963,
+          "mean_ndcg10": 0.4119,
+          "jprec": 0.7949,
+          "elig": 31,
+          "excl": 4,
+          "irrel": 4,
+          "unj": 51,
+          "forced_excl": 0,
+          "per_topic": {
+            "2021-1": {
+              "p10": 0.1,
+              "cp10": 0.1,
+              "ndcg10": 0.1755,
+              "e": 1,
+              "x": 1,
+              "i": 1,
+              "u": 7
+            },
+            "2021-4": {
+              "p10": 0.5,
+              "cp10": 0.7,
+              "ndcg10": 0.5117,
+              "e": 5,
+              "x": 0,
+              "i": 0,
+              "u": 5
+            },
+            "2021-11": {
+              "p10": 0.3,
+              "cp10": 0.9,
+              "ndcg10": 0.4441,
+              "e": 3,
+              "x": 0,
+              "i": 0,
+              "u": 7
+            },
+            "2021-15": {
+              "p10": 0.1,
+              "cp10": 0.2,
+              "ndcg10": 0.1315,
+              "e": 1,
+              "x": 1,
+              "i": 0,
+              "u": 8
+            },
+            "2021-17": {
+              "p10": 0.5,
+              "cp10": 0.8,
+              "ndcg10": 0.6545,
+              "e": 5,
+              "x": 1,
+              "i": 0,
+              "u": 4
+            },
+            "2021-25": {
+              "p10": 0.7,
+              "cp10": 1.0,
+              "ndcg10": 0.6848,
+              "e": 7,
+              "x": 0,
+              "i": 0,
+              "u": 3
+            },
+            "2021-31": {
+              "p10": 0.1,
+              "cp10": 0.1,
+              "ndcg10": 0.2201,
+              "e": 1,
+              "x": 0,
+              "i": 3,
+              "u": 6
+            },
+            "2021-61": {
+              "p10": 0.0,
+              "cp10": 0.6667,
+              "ndcg10": 0.0,
+              "e": 0,
+              "x": 0,
+              "i": 0,
+              "u": 10
+            },
+            "2022-11": {
+              "p10": 0.8,
+              "cp10": 0.9,
+              "ndcg10": 0.8848,
+              "e": 8,
+              "x": 1,
+              "i": 0,
+              "u": 1
+            }
+          }
+        },
+        "s1b_v3_critonly": {
+          "mean_p10": 0.3222,
+          "mean_cp10": 0.5741,
+          "mean_ndcg10": 0.3407,
+          "jprec": 0.7632,
+          "elig": 29,
+          "excl": 4,
+          "irrel": 5,
+          "unj": 52,
+          "forced_excl": 0,
+          "per_topic": {
+            "2021-1": {
+              "p10": 0.1,
+              "cp10": 0.1,
+              "ndcg10": 0.1601,
+              "e": 1,
+              "x": 1,
+              "i": 1,
+              "u": 7
+            },
+            "2021-4": {
+              "p10": 0.5,
+              "cp10": 0.7,
+              "ndcg10": 0.4202,
+              "e": 5,
+              "x": 0,
+              "i": 0,
+              "u": 5
+            },
+            "2021-11": {
+              "p10": 0.3,
+              "cp10": 0.9,
+              "ndcg10": 0.312,
+              "e": 3,
+              "x": 0,
+              "i": 0,
+              "u": 7
+            },
+            "2021-15": {
+              "p10": 0.1,
+              "cp10": 0.2,
+              "ndcg10": 0.2422,
+              "e": 1,
+              "x": 1,
+              "i": 0,
+              "u": 8
+            },
+            "2021-17": {
+              "p10": 0.4,
+              "cp10": 0.6,
+              "ndcg10": 0.4939,
+              "e": 4,
+              "x": 1,
+              "i": 0,
+              "u": 5
+            },
+            "2021-25": {
+              "p10": 0.6,
+              "cp10": 1.0,
+              "ndcg10": 0.4899,
+              "e": 6,
+              "x": 0,
+              "i": 0,
+              "u": 4
+            },
+            "2021-31": {
+              "p10": 0.1,
+              "cp10": 0.1,
+              "ndcg10": 0.2201,
+              "e": 1,
+              "x": 0,
+              "i": 4,
+              "u": 5
+            },
+            "2021-61": {
+              "p10": 0.0,
+              "cp10": 0.6667,
+              "ndcg10": 0.0,
+              "e": 0,
+              "x": 0,
+              "i": 0,
+              "u": 10
+            },
+            "2022-11": {
+              "p10": 0.8,
+              "cp10": 0.9,
+              "ndcg10": 0.7276,
+              "e": 8,
+              "x": 1,
+              "i": 0,
+              "u": 1
+            }
+          }
+        }
+      },
+      "stage1V3HeuristicDecision": "REJECTED_NOT_SHIPPED (regressed raw P@10 on multi-cancer CT 2021-22 and increased blind exclusions on CT 2023; kept clean step1b_dall Stage-1 + shipped Stage-2 v3 natural-language rules & fused scoring option)."
+    },
+    "e1ClosedCorpusTrialGpt100PctJudged": {
+      "reference": "doi:10.1038/s41467-024-53081-z (Jin et al., Nature Communications 2024)",
+      "topics": 9,
+      "totalJudgedPoolTrials": 2371,
+      "unjudgedShare": 0.0,
+      "screenerModel": "gemini-helium-low",
+      "groundTruth": "100% human-physician NIST TREC CT 2021-22 qrels (0/1/2), stripped during ranking",
+      "arms": {
+        "tg_s1": {
+          "mean_p10": 0.2667,
+          "mean_cp10": 0.2667,
+          "mean_ndcg10": 0.3693,
+          "jprec": 0.2667,
+          "elig": 24,
+          "excl": 23,
+          "irrel": 43,
+          "unj": 0,
+          "forced_excl": 8,
+          "per_topic": {
+            "2021-1": {
+              "p10": 0.2,
+              "cp10": 0.2,
+              "ndcg10": 0.198,
+              "e": 2,
+              "x": 1,
+              "i": 7,
+              "u": 0
+            },
+            "2021-4": {
+              "p10": 0.3,
+              "cp10": 0.3,
+              "ndcg10": 0.4769,
+              "e": 3,
+              "x": 1,
+              "i": 6,
+              "u": 0
+            },
+            "2021-11": {
+              "p10": 0.1,
+              "cp10": 0.1,
+              "ndcg10": 0.3024,
+              "e": 1,
+              "x": 8,
+              "i": 1,
+              "u": 0
+            },
+            "2021-15": {
+              "p10": 0.5,
+              "cp10": 0.5,
+              "ndcg10": 0.728,
+              "e": 5,
+              "x": 5,
+              "i": 0,
+              "u": 0
+            },
+            "2021-17": {
+              "p10": 0.1,
+              "cp10": 0.1,
+              "ndcg10": 0.137,
+              "e": 1,
+              "x": 1,
+              "i": 8,
+              "u": 0
+            },
+            "2021-25": {
+              "p10": 0.2,
+              "cp10": 0.2,
+              "ndcg10": 0.1952,
+              "e": 2,
+              "x": 0,
+              "i": 8,
+              "u": 0
+            },
+            "2021-31": {
+              "p10": 0.2,
+              "cp10": 0.2,
+              "ndcg10": 0.3015,
+              "e": 2,
+              "x": 3,
+              "i": 5,
+              "u": 0
+            },
+            "2021-61": {
+              "p10": 0.0,
+              "cp10": 0.0,
+              "ndcg10": 0.1678,
+              "e": 0,
+              "x": 4,
+              "i": 6,
+              "u": 0
+            },
+            "2022-11": {
+              "p10": 0.8,
+              "cp10": 0.8,
+              "ndcg10": 0.8166,
+              "e": 8,
+              "x": 0,
+              "i": 2,
+              "u": 0
+            }
+          }
+        },
+        "tg_filter": {
+          "mean_p10": 0.5889,
+          "mean_cp10": 0.5889,
+          "mean_ndcg10": 0.6789,
+          "jprec": 0.5889,
+          "elig": 53,
+          "excl": 21,
+          "irrel": 16,
+          "unj": 0,
+          "forced_excl": 8,
+          "per_topic": {
+            "2021-1": {
+              "p10": 0.5,
+              "cp10": 0.5,
+              "ndcg10": 0.7115,
+              "e": 5,
+              "x": 5,
+              "i": 0,
+              "u": 0
+            },
+            "2021-4": {
+              "p10": 0.5,
+              "cp10": 0.5,
+              "ndcg10": 0.6931,
+              "e": 5,
+              "x": 4,
+              "i": 1,
+              "u": 0
+            },
+            "2021-11": {
+              "p10": 1.0,
+              "cp10": 1.0,
+              "ndcg10": 1.0,
+              "e": 10,
+              "x": 0,
+              "i": 0,
+              "u": 0
+            },
+            "2021-15": {
+              "p10": 0.7,
+              "cp10": 0.7,
+              "ndcg10": 0.8404,
+              "e": 7,
+              "x": 3,
+              "i": 0,
+              "u": 0
+            },
+            "2021-17": {
+              "p10": 0.4,
+              "cp10": 0.4,
+              "ndcg10": 0.4203,
+              "e": 4,
+              "x": 1,
+              "i": 5,
+              "u": 0
+            },
+            "2021-25": {
+              "p10": 0.7,
+              "cp10": 0.7,
+              "ndcg10": 0.65,
+              "e": 7,
+              "x": 0,
+              "i": 3,
+              "u": 0
+            },
+            "2021-31": {
+              "p10": 0.4,
+              "cp10": 0.4,
+              "ndcg10": 0.4198,
+              "e": 4,
+              "x": 2,
+              "i": 4,
+              "u": 0
+            },
+            "2021-61": {
+              "p10": 0.2,
+              "cp10": 0.2,
+              "ndcg10": 0.4195,
+              "e": 2,
+              "x": 5,
+              "i": 3,
+              "u": 0
+            },
+            "2022-11": {
+              "p10": 0.9,
+              "cp10": 0.9,
+              "ndcg10": 0.9558,
+              "e": 9,
+              "x": 1,
+              "i": 0,
+              "u": 0
+            }
+          }
+        },
+        "tg_tier": {
+          "mean_p10": 0.6,
+          "mean_cp10": 0.6,
+          "mean_ndcg10": 0.686,
+          "jprec": 0.6,
+          "elig": 54,
+          "excl": 20,
+          "irrel": 16,
+          "unj": 0,
+          "forced_excl": 8,
+          "per_topic": {
+            "2021-1": {
+              "p10": 0.5,
+              "cp10": 0.5,
+              "ndcg10": 0.7326,
+              "e": 5,
+              "x": 5,
+              "i": 0,
+              "u": 0
+            },
+            "2021-4": {
+              "p10": 0.5,
+              "cp10": 0.5,
+              "ndcg10": 0.6494,
+              "e": 5,
+              "x": 4,
+              "i": 1,
+              "u": 0
+            },
+            "2021-11": {
+              "p10": 1.0,
+              "cp10": 1.0,
+              "ndcg10": 1.0,
+              "e": 10,
+              "x": 0,
+              "i": 0,
+              "u": 0
+            },
+            "2021-15": {
+              "p10": 0.8,
+              "cp10": 0.8,
+              "ndcg10": 0.8611,
+              "e": 8,
+              "x": 2,
+              "i": 0,
+              "u": 0
+            },
+            "2021-17": {
+              "p10": 0.4,
+              "cp10": 0.4,
+              "ndcg10": 0.4051,
+              "e": 4,
+              "x": 1,
+              "i": 5,
+              "u": 0
+            },
+            "2021-25": {
+              "p10": 0.7,
+              "cp10": 0.7,
+              "ndcg10": 0.65,
+              "e": 7,
+              "x": 0,
+              "i": 3,
+              "u": 0
+            },
+            "2021-31": {
+              "p10": 0.4,
+              "cp10": 0.4,
+              "ndcg10": 0.4462,
+              "e": 4,
+              "x": 2,
+              "i": 4,
+              "u": 0
+            },
+            "2021-61": {
+              "p10": 0.2,
+              "cp10": 0.2,
+              "ndcg10": 0.4736,
+              "e": 2,
+              "x": 5,
+              "i": 3,
+              "u": 0
+            },
+            "2022-11": {
+              "p10": 0.9,
+              "cp10": 0.9,
+              "ndcg10": 0.9558,
+              "e": 9,
+              "x": 1,
+              "i": 0,
+              "u": 0
+            }
+          }
+        },
+        "tg_fused": {
+          "mean_p10": 0.6444,
+          "mean_cp10": 0.6444,
+          "mean_ndcg10": 0.7263,
+          "jprec": 0.6444,
+          "elig": 58,
+          "excl": 17,
+          "irrel": 15,
+          "unj": 0,
+          "forced_excl": 8,
+          "per_topic": {
+            "2021-1": {
+              "p10": 0.5,
+              "cp10": 0.5,
+              "ndcg10": 0.7231,
+              "e": 5,
+              "x": 4,
+              "i": 1,
+              "u": 0
+            },
+            "2021-4": {
+              "p10": 0.5,
+              "cp10": 0.5,
+              "ndcg10": 0.6503,
+              "e": 5,
+              "x": 4,
+              "i": 1,
+              "u": 0
+            },
+            "2021-11": {
+              "p10": 1.0,
+              "cp10": 1.0,
+              "ndcg10": 1.0,
+              "e": 10,
+              "x": 0,
+              "i": 0,
+              "u": 0
+            },
+            "2021-15": {
+              "p10": 0.7,
+              "cp10": 0.7,
+              "ndcg10": 0.8401,
+              "e": 7,
+              "x": 3,
+              "i": 0,
+              "u": 0
+            },
+            "2021-17": {
+              "p10": 0.4,
+              "cp10": 0.4,
+              "ndcg10": 0.4203,
+              "e": 4,
+              "x": 1,
+              "i": 5,
+              "u": 0
+            },
+            "2021-25": {
+              "p10": 0.7,
+              "cp10": 0.7,
+              "ndcg10": 0.7313,
+              "e": 7,
+              "x": 0,
+              "i": 3,
+              "u": 0
+            },
+            "2021-31": {
+              "p10": 0.5,
+              "cp10": 0.5,
+              "ndcg10": 0.5267,
+              "e": 5,
+              "x": 2,
+              "i": 3,
+              "u": 0
+            },
+            "2021-61": {
+              "p10": 0.5,
+              "cp10": 0.5,
+              "ndcg10": 0.6452,
+              "e": 5,
+              "x": 3,
+              "i": 2,
+              "u": 0
+            },
+            "2022-11": {
+              "p10": 1.0,
+              "cp10": 1.0,
+              "ndcg10": 1.0,
+              "e": 10,
+              "x": 0,
+              "i": 0,
+              "u": 0
+            }
+          }
+        },
+        "tg_critonly": {
+          "mean_p10": 0.6444,
+          "mean_cp10": 0.6444,
+          "mean_ndcg10": 0.7466,
+          "jprec": 0.6444,
+          "elig": 58,
+          "excl": 19,
+          "irrel": 13,
+          "unj": 0,
+          "forced_excl": 8,
+          "per_topic": {
+            "2021-1": {
+              "p10": 0.5,
+              "cp10": 0.5,
+              "ndcg10": 0.7272,
+              "e": 5,
+              "x": 4,
+              "i": 1,
+              "u": 0
+            },
+            "2021-4": {
+              "p10": 0.5,
+              "cp10": 0.5,
+              "ndcg10": 0.6469,
+              "e": 5,
+              "x": 4,
+              "i": 1,
+              "u": 0
+            },
+            "2021-11": {
+              "p10": 1.0,
+              "cp10": 1.0,
+              "ndcg10": 1.0,
+              "e": 10,
+              "x": 0,
+              "i": 0,
+              "u": 0
+            },
+            "2021-15": {
+              "p10": 0.8,
+              "cp10": 0.8,
+              "ndcg10": 0.8585,
+              "e": 8,
+              "x": 2,
+              "i": 0,
+              "u": 0
+            },
+            "2021-17": {
+              "p10": 0.4,
+              "cp10": 0.4,
+              "ndcg10": 0.4789,
+              "e": 4,
+              "x": 1,
+              "i": 5,
+              "u": 0
+            },
+            "2021-25": {
+              "p10": 0.7,
+              "cp10": 0.7,
+              "ndcg10": 0.8283,
+              "e": 7,
+              "x": 2,
+              "i": 1,
+              "u": 0
+            },
+            "2021-31": {
+              "p10": 0.5,
+              "cp10": 0.5,
+              "ndcg10": 0.6036,
+              "e": 5,
+              "x": 2,
+              "i": 3,
+              "u": 0
+            },
+            "2021-61": {
+              "p10": 0.4,
+              "cp10": 0.4,
+              "ndcg10": 0.5762,
+              "e": 4,
+              "x": 4,
+              "i": 2,
+              "u": 0
+            },
+            "2022-11": {
+              "p10": 1.0,
+              "cp10": 1.0,
+              "ndcg10": 1.0,
+              "e": 10,
+              "x": 0,
+              "i": 0,
+              "u": 0
+            }
+          }
+        }
+      }
+    },
+    "e2LiveBiomarkerTrialAssayGuard": {
+      "totalLiveRecruitingTrials": 98,
+      "totalPlannedEnrollment": 38991,
+      "byBiomarkerCount": {
+        "MTAP": 27,
+        "BRCA2": 20,
+        "PTEN": 9,
+        "CDKN2A": 23,
+        "RB1": 19
+      },
+      "reflexRecoveryRate": 1.0,
+      "reflexRecoveredCount": "294/294",
+      "highPurityControlFalsePromotionRate": 0.0,
+      "positiveControlRecall": 1.0,
+      "scenarioMatrix": {
+        "unassayed_panel": {
+          "total": 98,
+          "included": 0,
+          "nei_assay_blind": 98,
+          "not_included": 0
+        },
+        "low_purity_tissue_lt30": {
+          "total": 98,
+          "included": 0,
+          "nei_assay_blind": 98,
+          "not_included": 0
+        },
+        "ctdna_plasma": {
+          "total": 98,
+          "included": 0,
+          "nei_assay_blind": 98,
+          "not_included": 0
+        },
+        "high_purity_assayed_diploid_control": {
+          "total": 98,
+          "included": 0,
+          "nei_assay_blind": 0,
+          "not_included": 98
+        },
+        "true_homdel_positive_control": {
+          "total": 98,
+          "included": 98,
+          "nei_assay_blind": 0,
+          "not_included": 0
+        }
+      }
+    },
+    "e3ExternalPublishedMtbAndCertification": {
+      "cohortSize": 10,
+      "liveTrialTop10Concordance": "10/10",
+      "liveTrialTop10ConcordancePct": 100,
+      "kbStandardCareConcordance": "2/10",
+      "pediatricAge8ZeroAdultOnlyLeaks": true,
+      "pmids": [
+        "32323889",
+        "36798785",
+        "37255276",
+        "36713525",
+        "35640145",
+        "34522753",
+        "35237506",
+        "35070960",
+        "34210658",
+        "33569330"
+      ],
+      "dois": [
+        "10.1634/theoncologist.2019-0641",
+        "10.1016/j.jtocrr.2022.100456",
+        "10.1093/oncolo/oyad129",
+        "10.3389/fonc.2022.1088962",
+        "10.1093/oncolo/oyac095",
+        "10.1016/j.gore.2021.100852",
+        "10.3389/fonc.2022.761558",
+        "10.3389/fonc.2021.740676",
+        "10.1101/mcs.a006064",
+        "10.21037/tlcr-20-564"
+      ],
+      "all25ProgramsCertification": "125/125",
+      "responderEvictions": 0,
+      "program10BlindAudits": "13/13",
+      "program11GuardApiAudits": "8/8"
+    }
+  }
+}

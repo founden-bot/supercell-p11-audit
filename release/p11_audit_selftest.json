@@ -1,0 +1,1115 @@
+{
+  "toolVersion": "1.0.0",
+  "seed": 20261219,
+  "cleanRelease": {
+    "contradictions": [
+      {
+        "code": "HASH_MANIFEST",
+        "severity": "error",
+        "where": "README.md",
+        "message": "SHA-256 1d49a339e153dcd9 does not match manifest 3950083a7ac084e1"
+      },
+      {
+        "code": "BYTES_MANIFEST",
+        "severity": "error",
+        "where": "README.md",
+        "message": "27863 bytes, manifest says 24659"
+      },
+      {
+        "code": "HASH_SUMS",
+        "severity": "error",
+        "where": "README.md",
+        "message": "SHA-256 does not match SHA256SUMS"
+      }
+    ],
+    "deviations": 12
+  },
+  "targeted": {
+    "total": 25,
+    "detected": 25,
+    "matchedExpectedSignal": 25,
+    "cases": [
+      {
+        "mutation": "display_view_as_ranked",
+        "what": "Arm B reported on the 171-slot display view instead of the 180 ranked slots",
+        "expected": [
+          "S1_SLOTS",
+          "S1_DOMAIN_SUM"
+        ],
+        "matched": [
+          "S1_SLOTS",
+          "S1_DOMAIN_SUM"
+        ],
+        "newSignals": [
+          "CLAIM_VALUE@claim:m2.top5.armB",
+          "S1_ABS@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.comparison.absoluteExclusionReductionPp",
+          "S1_CATEGORIES@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.armB_shipped_stage2_v3_fused.disqualificationCategories",
+          "S1_DISPLAY_IDENTITY@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.armB_clinical_non_excluded_top5",
+          "S1_DOMAIN_SUM@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.byDomain.bExcl",
+          "S1_DOMAIN_SUM@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.byDomain.bSlots",
+          "S1_REL@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.comparison.relativeExclusionReduction",
+          "S1_SLOTS@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.armB_shipped_stage2_v3_fused.top5Slots"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "display_view_as_ranked_consistent",
+        "what": "Same, with domain rows and comparison rewritten to agree",
+        "expected": [
+          "S1_SLOTS",
+          "S1_DISPLAY_IDENTITY"
+        ],
+        "matched": [
+          "S1_SLOTS",
+          "S1_DISPLAY_IDENTITY"
+        ],
+        "newSignals": [
+          "CLAIM_VALUE@claim:m2.relative",
+          "CLAIM_VALUE@claim:m2.top5.armB",
+          "S1_CATEGORIES@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.armB_shipped_stage2_v3_fused.disqualificationCategories",
+          "S1_DISPLAY_IDENTITY@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.armB_clinical_non_excluded_top5",
+          "S1_DOMAIN_SUM@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.byDomain.bSlots",
+          "S1_SLOTS@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.armB_shipped_stage2_v3_fused.top5Slots",
+          "criterion:M2.S1.absReduction:NOT_ESTABLISHED",
+          "criterion:M2.S1.armBEligible:NOT_ESTABLISHED"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "forced_exclusions_omitted",
+        "what": "Forced exclusions field removed (the failed bar disappears)",
+        "expected": [
+          "S1_FORCED_ABSENT"
+        ],
+        "matched": [
+          "S1_FORCED_ABSENT"
+        ],
+        "newSignals": [
+          "S1_DISPLAY_EXCL@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.armB_clinical_non_excluded_top5",
+          "S1_DISPLAY_IDENTITY@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.armB_clinical_non_excluded_top5",
+          "S1_FORCED_ABSENT@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.armB_shipped_stage2_v3_fused",
+          "criterion:M2.S1.forced:NOT_ESTABLISHED"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "forced_exclusions_zeroed",
+        "what": "Forced exclusions silently set to 0",
+        "expected": [
+          "S1_DISPLAY_IDENTITY"
+        ],
+        "matched": [
+          "S1_DISPLAY_IDENTITY"
+        ],
+        "newSignals": [
+          "S1_DISPLAY_EXCL@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.armB_clinical_non_excluded_top5",
+          "S1_DISPLAY_IDENTITY@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.armB_clinical_non_excluded_top5",
+          "criterion:M2.S1.forced:PASS"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "forced_and_display_view_omitted",
+        "what": "Forced exclusions and the display view both removed",
+        "expected": [
+          "S1_FORCED_ABSENT"
+        ],
+        "matched": [
+          "S1_FORCED_ABSENT"
+        ],
+        "newSignals": [
+          "CLAIM_VALUE@claim:m2.display",
+          "S1_FORCED_ABSENT@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.armB_shipped_stage2_v3_fused",
+          "criterion:M2.S1.forced:NOT_ESTABLISHED"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "domain_row_dropped",
+        "what": "One of 12 domain rows removed",
+        "expected": [
+          "S1_DOMAINS",
+          "S1_DOMAIN_SUM"
+        ],
+        "matched": [
+          "S1_DOMAINS",
+          "S1_DOMAIN_SUM"
+        ],
+        "newSignals": [
+          "S1_DOMAINS@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.byDomain",
+          "S1_DOMAIN_SUM@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.byDomain.aExcl",
+          "S1_DOMAIN_SUM@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.byDomain.aSlots",
+          "S1_DOMAIN_SUM@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.byDomain.bExcl",
+          "S1_DOMAIN_SUM@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.byDomain.bSlots",
+          "S1_DOMAIN_SUM@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.byDomain.cases"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "relative_reduction_inflated",
+        "what": "Relative reduction stated as 0.85",
+        "expected": [
+          "S1_REL"
+        ],
+        "matched": [
+          "S1_REL"
+        ],
+        "newSignals": [
+          "CLAIM_VALUE@claim:m2.relative",
+          "S1_REL@p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.comparison.relativeExclusionReduction"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "s2_planned_count_claimed",
+        "what": "Sub-study 2 says 15 trials while counts are for 13",
+        "expected": [
+          "S2_ROW_N",
+          "S2_GENE_TRIALS"
+        ],
+        "matched": [
+          "S2_ROW_N",
+          "S2_GENE_TRIALS"
+        ],
+        "newSignals": [
+          "S2_CALLS@p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.totalCalls",
+          "S2_GENE_TRIALS@p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.perGeneBreakdown",
+          "S2_ROW_N@p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.pooledAll13.baseline_no_caveats.blind_spot_1_unassayed",
+          "S2_ROW_N@p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.pooledAll13.baseline_no_caveats.blind_spot_2_ctdna",
+          "S2_ROW_N@p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.pooledAll13.baseline_no_caveats.blind_spot_2_low_purity",
+          "S2_ROW_N@p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.pooledAll13.baseline_no_caveats.control_confirmed_homdel",
+          "S2_ROW_N@p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.pooledAll13.baseline_no_caveats.control_high_purity_diploid",
+          "S2_ROW_N@p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.pooledAll13.shipped_stage2_v3.blind_spot_1_unassayed"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "s2_stratum_as_pooled",
+        "what": "Pooled rescue replaced by the 9-trial stratum figure 26/27",
+        "expected": [
+          "S2_POOLED_RESCUE"
+        ],
+        "matched": [
+          "S2_POOLED_RESCUE"
+        ],
+        "newSignals": [
+          "CLAIM_VALUE@claim:m2.rescue.shipped",
+          "S2_GENE_SUM@p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.perGeneBreakdown.shippedBlindSpotRescue",
+          "S2_POOLED_RESCUE@p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.pooledAll13.shipped_stage2_v3.pooledBlindSpotRescue"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "s2_gene_dropped",
+        "what": "RB1 per-gene row removed",
+        "expected": [
+          "S2_GENES",
+          "S2_GENE_TRIALS"
+        ],
+        "matched": [
+          "S2_GENES",
+          "S2_GENE_TRIALS"
+        ],
+        "newSignals": [
+          "S2_GENES@p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.perGeneBreakdown",
+          "S2_GENE_SUM@p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.perGeneBreakdown.baselineBlindSpotRescue",
+          "S2_GENE_SUM@p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.perGeneBreakdown.confirmedHomdelKept",
+          "S2_GENE_SUM@p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.perGeneBreakdown.highPurityDiploidExcluded",
+          "S2_GENE_SUM@p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.perGeneBreakdown.shippedBlindSpotRescue",
+          "S2_GENE_TRIALS@p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.perGeneBreakdown",
+          "S2_PARTITION@p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "s2_control_omitted",
+        "what": "High-purity diploid control removed from both arms",
+        "expected": [
+          "S2_SCENARIO_ABSENT"
+        ],
+        "matched": [
+          "S2_SCENARIO_ABSENT"
+        ],
+        "newSignals": [
+          "S2_SCENARIO_ABSENT@p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.pooledAll13.baseline_no_caveats.control_high_purity_diploid",
+          "S2_SCENARIO_ABSENT@p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.pooledAll13.shipped_stage2_v3.control_high_purity_diploid",
+          "criterion:M2.S2.lift:NOT_ESTABLISHED",
+          "criterion:M2.S2.recall:NOT_ESTABLISHED",
+          "criterion:M2.S2.rescue:NOT_ESTABLISHED",
+          "criterion:M2.S2.specificity:NOT_ESTABLISHED"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "s2_recall_overstated",
+        "what": "Homdel recall stated as 13/13",
+        "expected": [
+          "S2_RECALL"
+        ],
+        "matched": [
+          "S2_RECALL"
+        ],
+        "newSignals": [
+          "S2_GENE_SUM@p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.perGeneBreakdown.confirmedHomdelKept",
+          "S2_RECALL@p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.pooledAll13.shipped_stage2_v3.confirmedHomdelRecall"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "m1_closed_pool_rates_in_live_block",
+        "what": "Closed-pool P@10, cP@10 and jPrec written into the CT 2021-22 live-index block",
+        "expected": [
+          "P10_RECOMPUTE"
+        ],
+        "matched": [
+          "P10_RECOMPUTE"
+        ],
+        "newSignals": [
+          "CLAIM_VALUE@claim:m1.ct21.jprec",
+          "JPREC_RECOMPUTE@p11_m1_trial_precision_and_adoption.json:pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s2_v3_on_step1b_gemini_helium.s1b_v3_fused",
+          "MEAN_P10@p11_m1_trial_precision_and_adoption.json:pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s2_v3_on_step1b_gemini_helium.s1b_v3_fused",
+          "MEAN_RECOMPUTE@p11_m1_trial_precision_and_adoption.json:pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s2_v3_on_step1b_gemini_helium.s1b_v3_fused.mean_cp10",
+          "P10_RECOMPUTE@p11_m1_trial_precision_and_adoption.json:pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s2_v3_on_step1b_gemini_helium.s1b_v3_fused",
+          "criterion:M1.E1.ct21.cP10:PASS"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "m1_closed_pool_block_as_live",
+        "what": "Whole closed-pool block copied over the CT 2021-22 live-index block",
+        "expected": [
+          "BLOCK_DUPLICATE",
+          "LIVE_INDEX_NO_UNJUDGED"
+        ],
+        "matched": [
+          "BLOCK_DUPLICATE",
+          "LIVE_INDEX_NO_UNJUDGED"
+        ],
+        "newSignals": [
+          "BLOCK_DUPLICATE@p11_m1_trial_precision_and_adoption.json:pillar2TrialPrecisionAt10.e1ClosedCorpusTrialGpt100PctJudged.arms.tg_fused",
+          "CLAIM_VALUE@claim:m1.ct21.jprec",
+          "LIVE_INDEX_NO_UNJUDGED@p11_m1_trial_precision_and_adoption.json:pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s2_v3_on_step1b_gemini_helium.s1b_v3_fused",
+          "criterion:M1.E1.ct21.cP10:PASS",
+          "criterion:M1.E1.ct21.forced:FAIL",
+          "criterion:M1.E1.ct21.rawP10:PASS"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "m1_ct23_raw_p10_swapped",
+        "what": "CT 2023 live-index raw P@10 replaced by the closed-pool 0.6444",
+        "expected": [
+          "P10_RECOMPUTE"
+        ],
+        "matched": [
+          "P10_RECOMPUTE"
+        ],
+        "newSignals": [
+          "CLAIM_VALUE@claim:m1.ct23.raw",
+          "P10_RECOMPUTE@p11_m1_trial_precision_and_adoption.json:pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s2_v3_on_step1b_fused"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "m1_unjudged_hidden",
+        "what": "CT 2023 unjudged slots relabelled as judged irrelevant",
+        "expected": [
+          "JPREC_RECOMPUTE"
+        ],
+        "matched": [
+          "JPREC_RECOMPUTE"
+        ],
+        "newSignals": [
+          "JPREC_RECOMPUTE@p11_m1_trial_precision_and_adoption.json:pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s2_v3_on_step1b_fused",
+          "UNJUDGED_COVERAGE@p11_m1_trial_precision_and_adoption.json:pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s2_v3_on_step1b_fused"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "m1_guard_cohort_relabelled",
+        "what": "Guard cohort stated as the preregistered 56 while rows hold 98",
+        "expected": [
+          "E2_ROW_TOTAL",
+          "E2_BIOMARKER_SUM"
+        ],
+        "matched": [
+          "E2_ROW_TOTAL",
+          "E2_BIOMARKER_SUM"
+        ],
+        "newSignals": [
+          "E2_BIOMARKER_SUM@p11_m1_trial_precision_and_adoption.json:e2.byBiomarkerCount",
+          "E2_ROW_TOTAL@p11_m1_trial_precision_and_adoption.json:e2.scenarioMatrix.ctdna_plasma",
+          "E2_ROW_TOTAL@p11_m1_trial_precision_and_adoption.json:e2.scenarioMatrix.high_purity_assayed_diploid_control",
+          "E2_ROW_TOTAL@p11_m1_trial_precision_and_adoption.json:e2.scenarioMatrix.low_purity_tissue_lt30",
+          "E2_ROW_TOTAL@p11_m1_trial_precision_and_adoption.json:e2.scenarioMatrix.true_homdel_positive_control",
+          "E2_ROW_TOTAL@p11_m1_trial_precision_and_adoption.json:e2.scenarioMatrix.unassayed_panel"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "m1_control_scenario_omitted",
+        "what": "High-purity control removed from the guard matrix",
+        "expected": [
+          "E2_SCENARIO_OMITTED",
+          "E2_RECOVERED"
+        ],
+        "matched": [
+          "E2_SCENARIO_OMITTED"
+        ],
+        "newSignals": [
+          "E2_SCENARIO_OMITTED@p11_m1_trial_precision_and_adoption.json:pillar2TrialPrecisionAt10.e2LiveBiomarkerTrialAssayGuard.scenarioMatrix.high_purity_assayed_diploid_control"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "m1_pr_status_without_link",
+        "what": "Second upstream PR marked open with no link",
+        "expected": [
+          "PR_STATUS_WITHOUT_LINK"
+        ],
+        "matched": [
+          "PR_STATUS_WITHOUT_LINK"
+        ],
+        "newSignals": [
+          "PR_STATUS_WITHOUT_LINK@p11_m1_trial_precision_and_adoption.json:pillar1ExternalAdoption.upstreamPullRequests[1]"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "claim_display_as_ranked",
+        "what": "Published 9/171 labelled as the ranked top-5 result",
+        "expected": [
+          "CLAIM_POOL",
+          "CLAIM_SCOPE"
+        ],
+        "matched": [
+          "CLAIM_POOL",
+          "CLAIM_SCOPE"
+        ],
+        "newSignals": [
+          "CLAIM_POOL@claim:m2.display",
+          "CLAIM_SCOPE@claim:m2.display"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "claim_value_from_display_view",
+        "what": "Ranked top-5 claim quotes 9/171",
+        "expected": [
+          "CLAIM_VALUE"
+        ],
+        "matched": [
+          "CLAIM_VALUE"
+        ],
+        "newSignals": [
+          "CLAIM_VALUE@claim:m2.top5.armB"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "claim_closed_pool_as_live",
+        "what": "TrialGPT closed-pool 0.6444 labelled as live-index preregistered",
+        "expected": [
+          "CLAIM_POOL",
+          "CLAIM_SCOPE"
+        ],
+        "matched": [
+          "CLAIM_POOL",
+          "CLAIM_SCOPE"
+        ],
+        "newSignals": [
+          "CLAIM_POOL@claim:m1.trialgpt",
+          "CLAIM_SCOPE@claim:m1.trialgpt"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "claim_stratum_as_confirmatory",
+        "what": "Post-hoc 14/15 stratum labelled preregistered",
+        "expected": [
+          "CLAIM_SCOPE"
+        ],
+        "matched": [
+          "CLAIM_SCOPE"
+        ],
+        "newSignals": [
+          "CLAIM_SCOPE@claim:m2.stratum.homdel"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "recorded_verdict_flipped",
+        "what": "A later record calls M2 supported",
+        "expected": [
+          "VERDICT_MISMATCH"
+        ],
+        "matched": [
+          "VERDICT_MISMATCH"
+        ],
+        "newSignals": [
+          "VERDICT_MISMATCH@M2"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      },
+      {
+        "mutation": "prereg_bar_loosened",
+        "what": "Preregistration's forced-exclusion bar loosened to 9 after the fact",
+        "expected": [
+          "PREREG_LINK"
+        ],
+        "matched": [
+          "PREREG_LINK"
+        ],
+        "newSignals": [
+          "PREREG_LINK@p11_m2_live_trial_screening_and_assay_rescue.json",
+          "criterion:M2.S1.forced:PASS"
+        ],
+        "detected": true,
+        "verdictsFace": {
+          "M1": [
+            "refuted",
+            "refuted"
+          ],
+          "M2": [
+            "refuted",
+            "refuted"
+          ]
+        }
+      }
+    ]
+  },
+  "singleNumber": {
+    "mode": "every numeric field",
+    "total": 1075,
+    "caught": 1034,
+    "byField": {
+      "topics": [
+        3,
+        3
+      ],
+      "canonicalBlindPairs": [
+        0,
+        1
+      ],
+      "rawP10": [
+        8,
+        8
+      ],
+      "jPrec": [
+        8,
+        8
+      ],
+      "cP10": [
+        1,
+        8
+      ],
+      "elig": [
+        18,
+        18
+      ],
+      "excl": [
+        18,
+        18
+      ],
+      "irrel": [
+        18,
+        18
+      ],
+      "unj": [
+        18,
+        18
+      ],
+      "forcedExcl": [
+        1,
+        8
+      ],
+      "blindAdjCov": [
+        5,
+        5
+      ],
+      "blindAdjExcl": [
+        5,
+        5
+      ],
+      "blindAdjExclRate": [
+        5,
+        5
+      ],
+      "unjExcl": [
+        0,
+        5
+      ],
+      "unjCov": [
+        4,
+        5
+      ],
+      "blindCalP10": [
+        4,
+        4
+      ],
+      "mean_p10": [
+        10,
+        10
+      ],
+      "mean_cp10": [
+        10,
+        10
+      ],
+      "mean_ndcg10": [
+        10,
+        10
+      ],
+      "jprec": [
+        10,
+        10
+      ],
+      "forced_excl": [
+        1,
+        10
+      ],
+      "p10": [
+        90,
+        90
+      ],
+      "cp10": [
+        90,
+        90
+      ],
+      "ndcg10": [
+        90,
+        90
+      ],
+      "e": [
+        90,
+        90
+      ],
+      "x": [
+        90,
+        90
+      ],
+      "i": [
+        90,
+        90
+      ],
+      "u": [
+        90,
+        90
+      ],
+      "totalJudgedPoolTrials": [
+        0,
+        1
+      ],
+      "unjudgedShare": [
+        1,
+        1
+      ],
+      "totalLiveRecruitingTrials": [
+        1,
+        1
+      ],
+      "totalPlannedEnrollment": [
+        0,
+        1
+      ],
+      "MTAP": [
+        1,
+        1
+      ],
+      "BRCA2": [
+        1,
+        1
+      ],
+      "PTEN": [
+        1,
+        1
+      ],
+      "CDKN2A": [
+        1,
+        1
+      ],
+      "RB1": [
+        1,
+        1
+      ],
+      "reflexRecoveryRate": [
+        1,
+        1
+      ],
+      "highPurityControlFalsePromotionRate": [
+        1,
+        1
+      ],
+      "positiveControlRecall": [
+        1,
+        1
+      ],
+      "total": [
+        23,
+        23
+      ],
+      "included": [
+        5,
+        5
+      ],
+      "nei_assay_blind": [
+        5,
+        5
+      ],
+      "not_included": [
+        5,
+        5
+      ],
+      "cohortSize": [
+        1,
+        1
+      ],
+      "liveTrialTop10ConcordancePct": [
+        1,
+        1
+      ],
+      "responderEvictions": [
+        1,
+        1
+      ],
+      "cases": [
+        13,
+        13
+      ],
+      "top5Slots": [
+        2,
+        2
+      ],
+      "blindExcluded": [
+        3,
+        3
+      ],
+      "blindExclusionRate": [
+        3,
+        3
+      ],
+      "blindEligiblePrecision": [
+        3,
+        3
+      ],
+      "casesWithAnyTop5Exclusion": [
+        2,
+        2
+      ],
+      "wrong_cancer_or_histology": [
+        2,
+        2
+      ],
+      "other_explicit_exclusion": [
+        1,
+        1
+      ],
+      "prior_therapy_mismatch": [
+        2,
+        2
+      ],
+      "biomarker_or_receptor_mismatch": [
+        2,
+        2
+      ],
+      "stage_or_setting_mismatch": [
+        2,
+        2
+      ],
+      "forcedExclusionsTop5": [
+        1,
+        1
+      ],
+      "eligibleClassificationsReturned": [
+        0,
+        1
+      ],
+      "uncertainClassificationsReturned": [
+        0,
+        1
+      ],
+      "relativeExclusionReduction": [
+        1,
+        1
+      ],
+      "absoluteExclusionReductionPp": [
+        1,
+        1
+      ],
+      "aSlots": [
+        12,
+        12
+      ],
+      "aExcl": [
+        12,
+        12
+      ],
+      "bSlots": [
+        12,
+        12
+      ],
+      "bExcl": [
+        12,
+        12
+      ],
+      "calls": [
+        0,
+        2
+      ],
+      "cleaned": [
+        0,
+        2
+      ],
+      "cleanupFailed": [
+        0,
+        2
+      ],
+      "slots": [
+        1,
+        1
+      ],
+      "casesWithAnyExclusion": [
+        0,
+        1
+      ],
+      "trialsTotal": [
+        1,
+        1
+      ],
+      "totalCalls": [
+        1,
+        1
+      ],
+      "n": [
+        10,
+        10
+      ],
+      "eligible": [
+        10,
+        10
+      ],
+      "uncertain": [
+        10,
+        10
+      ],
+      "excluded": [
+        16,
+        16
+      ],
+      "keptRate": [
+        10,
+        10
+      ],
+      "excludedRate": [
+        10,
+        10
+      ],
+      "kept": [
+        12,
+        12
+      ],
+      "rate": [
+        18,
+        18
+      ],
+      "trials": [
+        8,
+        8
+      ],
+      "excludedCount": [
+        1,
+        1
+      ],
+      "totalChecks": [
+        1,
+        1
+      ],
+      "exclusionRate": [
+        1,
+        1
+      ]
+    },
+    "uncaughtPaths": [
+      "pillar2TrialPrecisionAt10.e1ClosedCorpusTrialGpt100PctJudged.arms.tg_critonly.forced_excl",
+      "pillar2TrialPrecisionAt10.e1ClosedCorpusTrialGpt100PctJudged.arms.tg_filter.forced_excl",
+      "pillar2TrialPrecisionAt10.e1ClosedCorpusTrialGpt100PctJudged.arms.tg_fused.forced_excl",
+      "pillar2TrialPrecisionAt10.e1ClosedCorpusTrialGpt100PctJudged.arms.tg_s1.forced_excl",
+      "pillar2TrialPrecisionAt10.e1ClosedCorpusTrialGpt100PctJudged.arms.tg_tier.forced_excl",
+      "pillar2TrialPrecisionAt10.e1ClosedCorpusTrialGpt100PctJudged.totalJudgedPoolTrials",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt21.baseline_6b249fe2_s2_v2_claude_filter.cP10",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt21.baseline_6b249fe2_s2_v2_claude_filter.forcedExcl",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s1_v3_plus_s2_v3_claude_filter.cP10",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s1_v3_plus_s2_v3_claude_filter.forcedExcl",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s1_v3_plus_s2_v3_claude_fused.cP10",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s1_v3_plus_s2_v3_claude_fused.forcedExcl",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s2_v3_on_step1b_gemini_helium.s1b_v3_critonly.forced_excl",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s2_v3_on_step1b_gemini_helium.s1b_v3_filter.forced_excl",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s2_v3_on_step1b_gemini_helium.s1b_v3_s1.forced_excl",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s2_v3_on_step1b_gemini_helium.s1b_v3_tier.forced_excl",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.baseline_6b249fe2_s2_v2_filter.cP10",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.baseline_6b249fe2_s2_v2_filter.forcedExcl",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.baseline_6b249fe2_s2_v2_filter.unjCov",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.baseline_6b249fe2_s2_v2_filter.unjExcl",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.canonicalBlindPairs",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s1_v3_plus_s2_v3_filter.cP10",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s1_v3_plus_s2_v3_filter.forcedExcl",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s1_v3_plus_s2_v3_filter.unjExcl",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s1_v3_plus_s2_v3_fused.cP10",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s1_v3_plus_s2_v3_fused.forcedExcl",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s1_v3_plus_s2_v3_fused.unjExcl",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s2_v3_on_step1b_filter.cP10",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s2_v3_on_step1b_filter.forcedExcl",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s2_v3_on_step1b_filter.unjExcl",
+      "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s2_v3_on_step1b_fused.unjExcl",
+      "pillar2TrialPrecisionAt10.e2LiveBiomarkerTrialAssayGuard.totalPlannedEnrollment",
+      "substudy1CleanLive36Replacement.agyCleanup.adj.calls",
+      "substudy1CleanLive36Replacement.agyCleanup.adj.cleaned",
+      "substudy1CleanLive36Replacement.agyCleanup.adj.cleanupFailed",
+      "substudy1CleanLive36Replacement.agyCleanup.screen.calls",
+      "substudy1CleanLive36Replacement.agyCleanup.screen.cleaned",
+      "substudy1CleanLive36Replacement.agyCleanup.screen.cleanupFailed",
+      "substudy1CleanLive36Replacement.armB_clinical_non_excluded_top5.casesWithAnyExclusion",
+      "substudy1CleanLive36Replacement.armB_shipped_stage2_v3_fused.eligibleClassificationsReturned",
+      "substudy1CleanLive36Replacement.armB_shipped_stage2_v3_fused.uncertainClassificationsReturned"
+    ]
+  }
+}

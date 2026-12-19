@@ -1,0 +1,532 @@
+{
+  "schema": "p11-audit-criteria/1.0",
+  "about": "Maps each criterion of the Program 11 preregistrations to the place in the published aggregate result where its evidence sits. Every bar is read from the hashed preregistration file by the path given here, never retyped. A reviewer who disagrees with a mapping edits this file and re-runs p11_audit.py; the report states the SHA-256 of the criteria map it used.",
+  "decisionRule": "A milestone is supported only if every registered criterion passes. It is refuted if any registered criterion fails on public evidence. Otherwise (no failure, at least one criterion that public evidence cannot establish) it is inconclusive.",
+  "statuses": {
+    "PASS": "The public evidence meets the preregistered bar.",
+    "FAIL": "The public evidence misses the preregistered bar.",
+    "NOT_ESTABLISHED": "The public files cannot decide the bar: the evidence is absent, a preregistered scenario or arm is not reported, or the bounds left by unjudged or unrun items straddle the bar."
+  },
+  "evidenceLevels": {
+    "recomputed": "Recomputed by this tool from counts in the public file.",
+    "reported": "A single reported number with no counts behind it in the public file.",
+    "status": "A reported status or link (for example a pull request URL) a reviewer can open.",
+    "assertion": "A claim stated in the file with no public data to check it.",
+    "absent": "Nothing in the public result speaks to it."
+  },
+  "milestones": {
+    "M1": {
+      "title": "Program 11 Milestone 1: external adoption packaging and assay-aware trial eligibility precision",
+      "experiment": "6b263baa9256d40cc1e0ed0d",
+      "preregistration": "p11_m1_preregistration.json",
+      "result": "p11_m1_trial_precision_and_adoption.json",
+      "armMaps": {
+        "preregistered": {
+          "why": "The preregistered intervention is Stage-1 v3 (negation-aware BM25 plus receptor, stage and subtype fit) together with Stage-2 v3 on the preregistered Claude screener (preregistration pillar2 root_causes_targeted and E1 screenerModel; experiment method (a)+(b)). The order mode (filter or fused) was not fixed in advance, so the more favourable of the two is graded.",
+          "ct23": [
+            "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s1_v3_plus_s2_v3_filter",
+            "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s1_v3_plus_s2_v3_fused"
+          ],
+          "ct21": [
+            "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s1_v3_plus_s2_v3_claude_filter",
+            "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s1_v3_plus_s2_v3_claude_fused"
+          ]
+        },
+        "shipped": {
+          "why": "The variant shipped after unblinding: Stage-2 v3 fused on the unmodified Stage-1 (Stage-1 v3 was rejected). On CT 2021-22 this run used gemini-helium-low, not the preregistered Claude screener. Graded so a reviewer can see what the most favourable reported variant would give; it is not the preregistered arm.",
+          "ct23": [
+            "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.p11_s2_v3_on_step1b_fused"
+          ],
+          "ct21": [
+            "pillar2TrialPrecisionAt10.e1LiveIndexCt21.p11_s2_v3_on_step1b_gemini_helium.s1b_v3_fused"
+          ],
+          "deviations": [
+            "CT 2021-22 shipped-variant screener is gemini-helium-low; the preregistration names claude-sonnet-5-5-low.",
+            "Arm chosen after unblinding."
+          ]
+        }
+      },
+      "criteria": [
+        {
+          "id": "M1.P1.package",
+          "label": "Installable package released",
+          "kind": "status",
+          "path": "pillar1ExternalAdoption.package.releaseUrl",
+          "require": "nonnull",
+          "prereg": "pillars.pillar1_external_adoption.package.deliverables"
+        },
+        {
+          "id": "M1.P1.biotools",
+          "label": "bio.tools record verified and updated",
+          "kind": "status",
+          "path": "pillar1ExternalAdoption.standardsRegistries.bioTools.verifiedLiveGet",
+          "require": "true",
+          "prereg": "pillars.pillar1_external_adoption.standards_registries"
+        },
+        {
+          "id": "M1.P1.fairsharing",
+          "label": "FAIRsharing required curation submitted for curator approval",
+          "kind": "status",
+          "path": "pillar1ExternalAdoption.standardsRegistries.fairsharing.dataProcessesAdded",
+          "require": "nonempty",
+          "prereg": "pillars.pillar1_external_adoption.standards_registries"
+        },
+        {
+          "id": "M1.P1.verifier",
+          "label": "Zero-PHI verifier API and page shipped",
+          "kind": "status",
+          "path": "pillar1ExternalAdoption.interactiveZeroPhiVerifier.apiEndpoint",
+          "require": "nonnull",
+          "prereg": "pillars.pillar1_external_adoption.interactive_zero_phi_verifier"
+        },
+        {
+          "id": "M1.P1.pr1",
+          "label": "Upstream PR 1 (gnomeR) opened",
+          "kind": "status",
+          "path": "pillar1ExternalAdoption.upstreamPullRequests[0].prUrl",
+          "require": "nonnull",
+          "prereg": "pillars.pillar1_external_adoption.upstream_pull_requests[0]"
+        },
+        {
+          "id": "M1.P1.pr2",
+          "label": "Second upstream PR (cBioPortalData #109 or cbioportal-core #244) opened",
+          "kind": "anyStatus",
+          "paths": [
+            "pillar1ExternalAdoption.upstreamPullRequests[1].prUrl",
+            "pillar1ExternalAdoption.upstreamPullRequests[2].prUrl"
+          ],
+          "require": "nonnull",
+          "prereg": "pillars.pillar1_external_adoption.upstream_pull_requests[1]"
+        },
+        {
+          "id": "M1.E1.ct23.rawP10",
+          "label": "Held-out CT 2023 raw P@10 >= bar",
+          "kind": "p10",
+          "arm": "ct23",
+          "op": ">=",
+          "bar": "pillars.pillar2_trial_precision_at_10.primary_endpoints.E1_trec_ct23_heldout.successBarRawP10",
+          "topicsPath": "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.topics",
+          "preregTopics": "pillars.pillar2_trial_precision_at_10.primary_endpoints.E1_trec_ct23_heldout.topics"
+        },
+        {
+          "id": "M1.E1.ct23.blindExcl",
+          "label": "Held-out CT 2023 blind-adjudicated exclusions in top 10 <= bar",
+          "kind": "count",
+          "arm": "ct23",
+          "field": "adjExcl",
+          "op": "<=",
+          "bar": "pillars.pillar2_trial_precision_at_10.primary_endpoints.E1_trec_ct23_heldout.successBarAdjExclMax",
+          "coverageField": "adjCov",
+          "topicsPath": "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.topics"
+        },
+        {
+          "id": "M1.E1.ct23.forced",
+          "label": "Held-out CT 2023 forced exclusions <= bar",
+          "kind": "count",
+          "arm": "ct23",
+          "field": "forced",
+          "op": "<=",
+          "bar": "pillars.pillar2_trial_precision_at_10.primary_endpoints.E1_trec_ct23_heldout.successBarForcedExcl"
+        },
+        {
+          "id": "M1.E1.ct23.anchorCal",
+          "label": "Held-out CT 2023 adjudicator anchor calibration accuracy >= bar",
+          "kind": "reported",
+          "path": "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.anchorCalibrationAccuracy",
+          "op": ">=",
+          "bar": "pillars.pillar2_trial_precision_at_10.primary_endpoints.E1_trec_ct23_heldout.successBarAnchorCalAccMin"
+        },
+        {
+          "id": "M1.E1.ct21.rawP10",
+          "label": "CT 2021-22 raw P@10 >= bar",
+          "kind": "p10",
+          "arm": "ct21",
+          "op": ">=",
+          "bar": "pillars.pillar2_trial_precision_at_10.primary_endpoints.E1_trec_ct21_22.successBarRawP10",
+          "topicsPath": "pillar2TrialPrecisionAt10.e1LiveIndexCt21.topics",
+          "preregTopics": "pillars.pillar2_trial_precision_at_10.primary_endpoints.E1_trec_ct21_22.topics"
+        },
+        {
+          "id": "M1.E1.ct21.jPrec",
+          "label": "CT 2021-22 judged precision >= bar",
+          "kind": "jprec",
+          "arm": "ct21",
+          "op": ">=",
+          "bar": "pillars.pillar2_trial_precision_at_10.primary_endpoints.E1_trec_ct21_22.successBarJPrec"
+        },
+        {
+          "id": "M1.E1.ct21.cP10",
+          "label": "CT 2021-22 condensed P@10 >= bar",
+          "kind": "armReported",
+          "arm": "ct21",
+          "field": "cp10",
+          "op": ">=",
+          "bar": "pillars.pillar2_trial_precision_at_10.primary_endpoints.E1_trec_ct21_22.successBarCP10"
+        },
+        {
+          "id": "M1.E1.ct21.forced",
+          "label": "CT 2021-22 forced exclusions <= bar",
+          "kind": "count",
+          "arm": "ct21",
+          "field": "forced",
+          "op": "<=",
+          "bar": "pillars.pillar2_trial_precision_at_10.primary_endpoints.E1_trec_ct21_22.successBarForcedExcl"
+        },
+        {
+          "id": "M1.E2.recovery",
+          "label": "Live biomarker trials: reflex recovery across blind-spot scenarios >= bar",
+          "kind": "guardRecovery",
+          "matrix": "pillar2TrialPrecisionAt10.e2LiveBiomarkerTrialAssayGuard.scenarioMatrix",
+          "scenarios": [
+            "unassayed_panel",
+            "low_purity_tissue_lt30",
+            "ctdna_plasma"
+          ],
+          "op": ">=",
+          "bar": "pillars.pillar2_trial_precision_at_10.primary_endpoints.E2_live_biomarker_trials_assay_guard.successBarReflexRecoveryMin",
+          "cohortPath": "pillar2TrialPrecisionAt10.e2LiveBiomarkerTrialAssayGuard.totalLiveRecruitingTrials",
+          "preregCohort": {
+            "value": 56,
+            "preregPath": "pillars.pillar2_trial_precision_at_10.primary_endpoints.E2_live_biomarker_trials_assay_guard.cohort",
+            "quote": "56 actively recruiting biomarker trials"
+          },
+          "preregScenarios": "pillars.pillar2_trial_precision_at_10.primary_endpoints.E2_live_biomarker_trials_assay_guard.scenarios"
+        },
+        {
+          "id": "M1.E2.controls",
+          "label": "Live biomarker trials: false promotion on every preregistered control <= bar",
+          "kind": "guardControls",
+          "matrix": "pillar2TrialPrecisionAt10.e2LiveBiomarkerTrialAssayGuard.scenarioMatrix",
+          "controls": [
+            "high_purity_assayed_diploid_control",
+            "contraindicated_receptor_stage_control"
+          ],
+          "op": "<=",
+          "bar": "pillars.pillar2_trial_precision_at_10.primary_endpoints.E2_live_biomarker_trials_assay_guard.successBarControlFalsePromotionMax"
+        },
+        {
+          "id": "M1.E3.mtbCases",
+          "label": "Published MTB cases >= bar",
+          "kind": "listCount",
+          "path": "pillar2TrialPrecisionAt10.e3ExternalPublishedMtbAndCertification.pmids",
+          "op": ">=",
+          "bar": "pillars.pillar2_trial_precision_at_10.primary_endpoints.E3_external_mtb_and_zero_regression.publishedMtbCasesMin"
+        },
+        {
+          "id": "M1.E3.cert",
+          "label": "All-25-programs certification equals bar",
+          "kind": "assertEq",
+          "path": "pillar2TrialPrecisionAt10.e3ExternalPublishedMtbAndCertification.all25ProgramsCertification",
+          "bar": "pillars.pillar2_trial_precision_at_10.primary_endpoints.E3_external_mtb_and_zero_regression.all25ProgramsCertPass"
+        },
+        {
+          "id": "M1.E3.evictions",
+          "label": "Responder evictions equal bar",
+          "kind": "assertEq",
+          "path": "pillar2TrialPrecisionAt10.e3ExternalPublishedMtbAndCertification.responderEvictions",
+          "bar": "pillars.pillar2_trial_precision_at_10.primary_endpoints.E3_external_mtb_and_zero_regression.responderEvictions"
+        }
+      ],
+      "exploratory": [
+        {
+          "path": "pillar2TrialPrecisionAt10.e1ClosedCorpusTrialGpt100PctJudged",
+          "why": "The closed, fully judged TrialGPT pool is not among the preregistered endpoints (E1 names only live-index CT 2023 and CT 2021-22)."
+        }
+      ],
+      "baselinePrereg": {
+        "preregPath": "pillars.pillar2_trial_precision_at_10.baseline.ct23_blind_adj_excl",
+        "resultBlock": "pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut.baseline_6b249fe2_s2_v2_filter"
+      }
+    },
+    "M2": {
+      "title": "Program 11 Milestone 2: live trial screening on 36 cases and natural-language assay rescue",
+      "experiment": "6b264d984b09a66714a1d55e",
+      "preregistration": "p11_m2_preregistration.json",
+      "result": "p11_m2_live_trial_screening_and_assay_rescue.json",
+      "design": {
+        "cases": {
+          "value": 36,
+          "preregPath": "pillarB_liveTrialPrecisionExperiment.substudy1_cleanLive36Replacement.cohort",
+          "quote": "36 real multi-cancer patients across 12 oncology domains"
+        },
+        "domains": {
+          "value": 12,
+          "preregPath": "pillarB_liveTrialPrecisionExperiment.substudy1_cleanLive36Replacement.cohort",
+          "quote": "12 oncology domains"
+        },
+        "slotsPerCase": {
+          "value": 5,
+          "preregPath": "pillarB_liveTrialPrecisionExperiment.substudy1_cleanLive36Replacement.arms[0]",
+          "quote": "Top-5"
+        },
+        "plannedTrials": {
+          "value": 15,
+          "preregPath": "pillarB_liveTrialPrecisionExperiment.substudy2_endToEndNaturalLanguageAssayRescue.cohort",
+          "quote": "15 real actively recruiting"
+        },
+        "plannedTrialsPerGene": {
+          "value": 3,
+          "preregPath": "pillarB_liveTrialPrecisionExperiment.substudy2_endToEndNaturalLanguageAssayRescue.cohort",
+          "quote": "3 each across MTAP, BRCA2, PTEN, CDKN2A, RB1"
+        },
+        "scenarios": {
+          "preregPath": "pillarB_liveTrialPrecisionExperiment.substudy2_endToEndNaturalLanguageAssayRescue.scenariosPerTrial",
+          "takeBefore": " "
+        },
+        "arms": 2,
+        "s1Path": "substudy1CleanLive36Replacement",
+        "s2Path": "substudy2LiveNaturalLanguageAssayRescue",
+        "pooledKey": "pooledAll13",
+        "genes": {
+          "value": [
+            "MTAP",
+            "BRCA2",
+            "PTEN",
+            "CDKN2A",
+            "RB1"
+          ],
+          "preregPath": "pillarB_liveTrialPrecisionExperiment.substudy2_endToEndNaturalLanguageAssayRescue.cohort",
+          "quote": "MTAP, BRCA2, PTEN, CDKN2A, RB1"
+        }
+      },
+      "criteria": [
+        {
+          "id": "M2.S1.relReduction",
+          "label": "Sub-study 1: relative reduction in blind top-5 exclusions >= bar",
+          "kind": "s1",
+          "metric": "rel",
+          "op": ">=",
+          "bar": "pillarB_liveTrialPrecisionExperiment.substudy1_cleanLive36Replacement.successBars.relativeExclusionReductionMin"
+        },
+        {
+          "id": "M2.S1.absReduction",
+          "label": "Sub-study 1: absolute reduction (pp) >= bar",
+          "kind": "s1",
+          "metric": "abs",
+          "op": ">=",
+          "bar": "pillarB_liveTrialPrecisionExperiment.substudy1_cleanLive36Replacement.successBars.absoluteExclusionReductionPpMin"
+        },
+        {
+          "id": "M2.S1.armBRate",
+          "label": "Sub-study 1: Arm B blind top-5 exclusion rate <= bar",
+          "kind": "s1",
+          "metric": "bRate",
+          "op": "<=",
+          "bar": "pillarB_liveTrialPrecisionExperiment.substudy1_cleanLive36Replacement.successBars.armBTop5BlindExclusionRateMax"
+        },
+        {
+          "id": "M2.S1.armBEligible",
+          "label": "Sub-study 1: Arm B eligible slots >= bar",
+          "kind": "s1",
+          "metric": "bEligible",
+          "op": ">=",
+          "bar": "pillarB_liveTrialPrecisionExperiment.substudy1_cleanLive36Replacement.successBars.armBEligibleCountMin"
+        },
+        {
+          "id": "M2.S1.forced",
+          "label": "Sub-study 1: forced exclusions in Arm B top 5 <= bar",
+          "kind": "s1",
+          "metric": "forced",
+          "op": "<=",
+          "bar": "pillarB_liveTrialPrecisionExperiment.substudy1_cleanLive36Replacement.successBars.forcedExclusionsMax"
+        },
+        {
+          "id": "M2.S2.rescue",
+          "label": "Sub-study 2: shipped pooled blind-spot rescue >= bar",
+          "kind": "s2",
+          "metric": "rescue",
+          "op": ">=",
+          "bar": "pillarB_liveTrialPrecisionExperiment.substudy2_endToEndNaturalLanguageAssayRescue.successBars.shippedBlindSpotRescueRateMin"
+        },
+        {
+          "id": "M2.S2.lift",
+          "label": "Sub-study 2: rescue lift over baseline (pp) >= bar",
+          "kind": "s2",
+          "metric": "lift",
+          "op": ">=",
+          "bar": "pillarB_liveTrialPrecisionExperiment.substudy2_endToEndNaturalLanguageAssayRescue.successBars.shippedRescueLiftPpMin"
+        },
+        {
+          "id": "M2.S2.specificity",
+          "label": "Sub-study 2: high-purity diploid specificity >= bar",
+          "kind": "s2",
+          "metric": "spec",
+          "op": ">=",
+          "bar": "pillarB_liveTrialPrecisionExperiment.substudy2_endToEndNaturalLanguageAssayRescue.successBars.highPurityDiploidSpecificityMin"
+        },
+        {
+          "id": "M2.S2.recall",
+          "label": "Sub-study 2: confirmed homdel recall >= bar",
+          "kind": "s2",
+          "metric": "recall",
+          "op": ">=",
+          "bar": "pillarB_liveTrialPrecisionExperiment.substudy2_endToEndNaturalLanguageAssayRescue.successBars.confirmedHomdelRecallMin"
+        },
+        {
+          "id": "M2.A.pr2",
+          "label": "Pillar A: PR 2 (cBioPortalData #109) opened",
+          "kind": "status",
+          "path": "pillarAExternalAdoption.upstreamPullRequests[1].prUrl",
+          "require": "nonnull",
+          "prereg": "pillarA_externalAdoption.upstreamPullRequests[1]"
+        },
+        {
+          "id": "M2.A.pr3",
+          "label": "Pillar A: PR 3 (cbioportal-core #244) opened",
+          "kind": "status",
+          "path": "pillarAExternalAdoption.upstreamPullRequests[2].prUrl",
+          "require": "nonnull",
+          "prereg": "pillarA_externalAdoption.upstreamPullRequests[2]"
+        },
+        {
+          "id": "M2.A.huggingFace",
+          "label": "Pillar A: Hugging Face dataset published",
+          "kind": "status",
+          "path": "pillarAExternalAdoption.huggingFaceUrl",
+          "require": "nonnull",
+          "prereg": "pillarA_externalAdoption.huggingFaceDistribution",
+          "absentMeans": "fail",
+          "notePath": "pillarAExternalAdoption.huggingFaceNote"
+        },
+        {
+          "id": "M2.Z.cert",
+          "label": "Zero regression: all-25-programs certification",
+          "kind": "assertEq",
+          "path": "zeroRegression.all25ProgramsCertification",
+          "bar": "pillarB_liveTrialPrecisionExperiment.zeroRegressionBars.all25ProgramsCertification"
+        },
+        {
+          "id": "M2.Z.evictions",
+          "label": "Zero regression: responder evictions",
+          "kind": "assertEq",
+          "path": "zeroRegression.responderEvictions",
+          "bar": "pillarB_liveTrialPrecisionExperiment.zeroRegressionBars.responderEvictions"
+        },
+        {
+          "id": "M2.Z.emDash",
+          "label": "Zero em-dashes in the public files",
+          "kind": "scan",
+          "scan": "emdash",
+          "bar": "pillarB_liveTrialPrecisionExperiment.zeroRegressionBars.zeroEmDashes"
+        },
+        {
+          "id": "M2.Z.genieIds",
+          "label": "Zero GENIE patient IDs in the public files",
+          "kind": "scan",
+          "scan": "genie",
+          "bar": "pillarB_liveTrialPrecisionExperiment.zeroRegressionBars.zeroGeniePatientIds"
+        }
+      ],
+      "exploratory": [
+        {
+          "path": "substudy2LiveNaturalLanguageAssayRescue.settingEligibleStratum",
+          "why": "Stratum defined after unblinding; not in the preregistration."
+        },
+        {
+          "path": "substudy2LiveNaturalLanguageAssayRescue.strictlyHomdelGatedStratum",
+          "why": "Stratum defined after unblinding; not in the preregistration."
+        },
+        {
+          "path": "substudy2LiveNaturalLanguageAssayRescue.contraindicatedSettingSafety",
+          "why": "Safety split defined after unblinding; not in the preregistration."
+        },
+        {
+          "path": "substudy1CleanLive36Replacement.armB_clinical_non_excluded_top5",
+          "why": "Filtered display view (forced slots removed before a clinician sees the list). The preregistered bars are on all ranked top-5 slots."
+        }
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "path": "p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.armA_unscreened_stage1",
+      "pool": "top5_ranked",
+      "scope": "preregistered",
+      "label": "M2 Arm A, all ranked top-5 slots (36 cases x 5)"
+    },
+    {
+      "path": "p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.armB_shipped_stage2_v3_fused",
+      "pool": "top5_ranked",
+      "scope": "preregistered",
+      "label": "M2 Arm B, all ranked top-5 slots (36 cases x 5), forced padding included"
+    },
+    {
+      "path": "p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.byDomain",
+      "pool": "top5_ranked",
+      "scope": "preregistered",
+      "label": "M2 per-domain rows of the ranked top-5 slots"
+    },
+    {
+      "path": "p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.comparison",
+      "pool": "top5_ranked",
+      "scope": "preregistered",
+      "label": "M2 Arm A vs Arm B on ranked top-5 slots"
+    },
+    {
+      "path": "p11_m2_live_trial_screening_and_assay_rescue.json:substudy1CleanLive36Replacement.armB_clinical_non_excluded_top5",
+      "pool": "display_filtered",
+      "scope": "exploratory",
+      "label": "M2 Arm B display view: 9 forced slots removed (171 of 180)"
+    },
+    {
+      "path": "p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.pooledAll13",
+      "pool": "assay_rescue_all_run",
+      "scope": "preregistered",
+      "label": "M2 sub-study 2, all 13 trials run (15 planned)"
+    },
+    {
+      "path": "p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.perGeneBreakdown",
+      "pool": "assay_rescue_all_run",
+      "scope": "preregistered",
+      "label": "M2 sub-study 2 per-gene rows of the 13 trials run"
+    },
+    {
+      "path": "p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.settingEligibleStratum",
+      "pool": "assay_rescue_stratum",
+      "scope": "exploratory",
+      "label": "M2 sub-study 2, 9-trial stratum chosen after unblinding"
+    },
+    {
+      "path": "p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.strictlyHomdelGatedStratum",
+      "pool": "assay_rescue_stratum",
+      "scope": "exploratory",
+      "label": "M2 sub-study 2, 5-trial stratum chosen after unblinding"
+    },
+    {
+      "path": "p11_m2_live_trial_screening_and_assay_rescue.json:substudy2LiveNaturalLanguageAssayRescue.contraindicatedSettingSafety",
+      "pool": "assay_rescue_stratum",
+      "scope": "exploratory",
+      "label": "M2 sub-study 2, 4 contraindicated-setting trials"
+    },
+    {
+      "path": "p11_m1_trial_precision_and_adoption.json:pillar2TrialPrecisionAt10.e1LiveIndexCt23HeldOut",
+      "pool": "live_index",
+      "scope": "preregistered",
+      "label": "M1 CT 2023 on the 2026 live ClinicalTrials.gov index (unjudged trials present)"
+    },
+    {
+      "path": "p11_m1_trial_precision_and_adoption.json:pillar2TrialPrecisionAt10.e1LiveIndexCt21",
+      "pool": "live_index",
+      "scope": "preregistered",
+      "label": "M1 CT 2021-22 on the 2026 live index (unjudged trials present)"
+    },
+    {
+      "path": "p11_m1_trial_precision_and_adoption.json:pillar2TrialPrecisionAt10.e1ClosedCorpusTrialGpt100PctJudged",
+      "pool": "closed_judged_pool",
+      "scope": "exploratory",
+      "label": "M1 closed TrialGPT pool, every trial judged (not preregistered)"
+    },
+    {
+      "path": "p11_m1_trial_precision_and_adoption.json:pillar2TrialPrecisionAt10.e2LiveBiomarkerTrialAssayGuard",
+      "pool": "guard_live_trials",
+      "scope": "preregistered",
+      "label": "M1 live biomarker trial guard (98 reported, 56 preregistered)"
+    },
+    {
+      "path": "p11_m1_trial_precision_and_adoption.json:pillar2TrialPrecisionAt10.e3ExternalPublishedMtbAndCertification",
+      "pool": "published_cases",
+      "scope": "preregistered",
+      "label": "M1 published MTB cases and certification"
+    }
+  ]
+}

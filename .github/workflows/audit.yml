@@ -1,0 +1,22 @@
+name: audit
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Audit the bundled release
+        run: python -I release/p11_audit.py
+      - name: Self-test (planted mix-ups and single-number changes)
+        run: python -I release/p11_audit.py --self-test
+      - name: Trace the displayed and ranked denominators
+        run: python -I release/p11_audit.py --trace 9/171 --trace 18/180 --trace 0.6444

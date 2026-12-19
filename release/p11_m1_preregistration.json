@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "programId": "6b263ba89256d40cc1e0ed08",
+  "experimentId": "6b263baa9256d40cc1e0ed0d",
+  "milestone": "Program 11 Milestone 1: External Clinical Adoption, Open-Standards Packaging & Assay-Aware Trial Eligibility Precision",
+  "registeredUtc": "2026-12-19T08:18:00Z",
+  "pillars": {
+    "pillar1_external_adoption": {
+      "package": {
+        "name": "panel-coverage-guard",
+        "version": "2.4.0",
+        "license": "Apache-2.0",
+        "repo": "https://github.com/founden-bot/panel-coverage-guard",
+        "deliverables": [
+          "PEP 621 pyproject.toml + src/panel_coverage_guard/ installable package with zero runtime dependencies",
+          "Console CLI entry point `panel-coverage-guard` including new `trial-guard` subcommand",
+          "Nextflow DSL2 module (workflows/nextflow/panel_coverage_guard.nf) and Snakemake rule (workflows/snakemake/panel_coverage_guard.smk)",
+          "Automated unittest/pytest suite + GitHub Actions CI workflow",
+          "Published GitHub Release v2.4.0 with .whl and .tar.gz release assets"
+        ]
+      },
+      "standards_registries": [
+        "Confirm email_verified=true and update ELIXIR bio.tools (biotools:supercell_oncology_benchmark) to v1.6.0 / panel-coverage-guard v2.4.0 with download, documentation, and EDAM annotations, verified via live GET readback",
+        "Resolve missing required curation on FAIRsharing:9544 (add Data processes and conditions read processes: Search, Browse, Download; set abbreviation SC-OCB; update v1.6.0 metadata) so curators can approve"
+      ],
+      "interactive_zero_phi_verifier": {
+        "api": "/api/panel-guard (GET schema + POST zero-PHI panel-coverage, purity/LOH/CHIP & biomarker trial reflex-IHC verifier)",
+        "ui": "Interactive zero-PHI verifier panel embedded on /benchmark with realistic clinical presets and live 56-trial reflex-IHC matching"
+      },
+      "upstream_pull_requests": [
+        "MSKCC-Epi-Bio/gnomeR PR fixing verified dead cna2 assignment bug in R/create-gene-binary.R (high_level_cna_only = TRUE no-op, referencing #357) with testthat unit test",
+        "Second clean upstream PR (waldronlab/cBioPortalData referencing #109 or cBioPortal/cbioportal-core referencing #244) respecting 15-minute GitHub fleet rate limit"
+      ]
+    },
+    "pillar2_trial_precision_at_10": {
+      "baseline": {
+        "experimentId": "6b249fe2b08112643d493bcf",
+        "ct23_raw_p10": 0.36,
+        "ct23_jprec": 0.8571,
+        "ct23_blind_adj_excl": "6/50 (12.0%)",
+        "ct21_filter_raw_p10": 0.3444,
+        "ct21_jprec": 0.6739,
+        "ct21_cp10": 0.5778
+      },
+      "root_causes_targeted": [
+        "Stage-1 caseWordsScores() lacks negation stripping (boosting trials requiring explicitly negated prior mastectomy/chemo/RT/thyroidectomy) and drops 2-3 char clinical tokens (ER, PR, HR, II, III, IV, CNS)",
+        "Stage-1 trialFit() assigns flat score=2 across thousands of same-organ no-gene trials with zero positive receptor (HER2+/HER2-/HR+/TNBC), stage/setting (early vs locally advanced vs metastatic vs recurrent), or histology/subtype fit scoring, and searchesFor() omits receptor/subtype-targeted queries",
+        "Stage-2 v2 prompt over-generalizes 'no mastectomy' into 'no definitive breast surgery (lumpectomy/BCS)' causing 17/25 false drops on CT 2023 eligible trials and lacks Assay-Coverage / Tumour-Purity LOH uncertainty handling for biomarker trials"
+      ],
+      "primary_endpoints": {
+        "E1_trec_ct23_heldout": {
+          "topics": ["2023-16", "2023-17", "2023-18", "2023-19", "2023-20"],
+          "screenerModel": "claude-sonnet-5-5-low (Anthropic, via founder Antigravity CLI)",
+          "blindAdjudicatorModel": "gemini-4-hydrogen-medium (Google, independent cross-family per Faggioli et al. 2023)",
+          "successBarRawP10": 0.46,
+          "successBarAdjExclMax": 6,
+          "successBarForcedExcl": 0,
+          "successBarAnchorCalAccMin": 0.8
+        },
+        "E1_trec_ct21_22": {
+          "topics": ["2021-1", "2021-4", "2021-11", "2021-15", "2021-17", "2021-25", "2021-31", "2021-61", "2022-11"],
+          "successBarRawP10": 0.40,
+          "successBarJPrec": 0.70,
+          "successBarCP10": 0.60,
+          "successBarForcedExcl": 0
+        },
+        "E2_live_biomarker_trials_assay_guard": {
+          "cohort": "56 actively recruiting biomarker trials from Program 10 M3 (MTAP, BRCA2, PTEN, CDKN2A, RB1; 23,266 planned patients)",
+          "scenarios": ["unassayed_panel", "low_purity_tissue_lt30", "ctdna_plasma", "high_purity_assayed_diploid_control", "contraindicated_receptor_stage_control", "true_homdel_positive_control"],
+          "successBarReflexRecoveryMin": 0.90,
+          "successBarControlFalsePromotionMax": 0.0
+        },
+        "E3_external_mtb_and_zero_regression": {
+          "publishedMtbCasesMin": 10,
+          "all25ProgramsCertPass": "125/125",
+          "responderEvictions": 0
+        }
+      },
+      "blindingAndIntegrity": [
+        "All Stage-1 and Stage-2 v3 ranked lists are SHA-256 frozen BEFORE any NIST qrels join or cross-family blind adjudication",
+        "Zero paid model API keys spent on evaluation; zero multi-GB local downloads on Mac B; JUPITER untouched",
+        "Zero GENIE patient IDs in any public artifact; zero em-dashes"
+      ]
+    }
+  }
+}
